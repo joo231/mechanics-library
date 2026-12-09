@@ -13,9 +13,18 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get(
-        "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1,.onrender.com,.pythonanywhere.com"
+        "DJANGO_ALLOWED_HOSTS",
+        "localhost,127.0.0.1,.onrender.com,.pythonanywhere.com,.loca.lt,.trycloudflare.com",
     ).split(",")
     if h.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    o.strip()
+    for o in os.environ.get(
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        "https://*.onrender.com,https://*.loca.lt,https://*.trycloudflare.com",
+    ).split(",")
+    if o.strip()
 ]
 
 INSTALLED_APPS = [
