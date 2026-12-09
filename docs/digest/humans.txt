@@ -1,0 +1,8 @@
+/* TEAM */
+Craft: game-design writing
+Site: Mechanics Library Network
+
+/* SITE */
+Standards: HTML5, CSS
+Languages: ru, en
+*/
