@@ -1,0 +1,71 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% trans "Mechanics Library" %}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{% trans "Open library of gameplay, design and narrative mechanics." %}{% endblock %}">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="{% block canonical %}{{ request.build_absolute_uri }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{% trans "Mechanics Library" %}">
+  <meta property="og:title" content="{% block og_title %}{% trans "Mechanics Library" %}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{% trans "Open library of gameplay, design and narrative mechanics." %}{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:locale" content="{{ LANGUAGE_CODE }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{% block twitter_title %}{% trans "Mechanics Library" %}{% endblock %}">
+  <meta name="twitter:description" content="{% block twitter_description %}{% trans "Open library of gameplay, design and narrative mechanics." %}{% endblock %}">
+  <link rel="alternate" type="application/rss+xml" title="Sitemap" href="/sitemap.xml">
+  <link rel="author" type="text/plain" href="/humans.txt">
+  <link rel="stylesheet" href="{% static 'mechanics/site.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{% url 'mechanics:home' %}">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">{% trans "Mechanics Library" %}</span>
+    </a>
+    <nav class="nav">
+      <a href="{% url 'mechanics:search' %}">{% trans "Catalog" %}</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'mechanics:favorites' %}">{% trans "Favorites" %}</a>
+      <form action="{% url 'mechanics:logout' %}" method="post" style="display:inline">{% csrf_token %}<button class="btn tiny ghost" type="submit">{% trans "Log out" %}</button></form>
+      {% else %}
+      <a href="{% url 'mechanics:login' %}">{% trans "Log in" %}</a>
+      <a href="{% url 'mechanics:register' %}">{% trans "Sign up" %}</a>
+      {% endif %}
+      <a href="/api/">{% trans "API" %}</a>
+      <form class="lang-switch" action="{% url 'set_language' %}" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        {% get_current_language as LANGUAGE_CODE %}
+        {% get_available_languages as LANGUAGES %}
+        {% for lang_code, lang_name in LANGUAGES %}
+        <button type="submit" name="language" value="{{ lang_code }}" class="{% if lang_code == LANGUAGE_CODE %}active{% endif %}" title="{{ lang_name }}">{{ lang_code|upper }}</button>
+        {% endfor %}
+      </form>
+    </nav>
+  </header>
+  <main class="wrap">
+    {% if messages %}
+    <ul class="messages">
+      {% for message in messages %}
+      <li>{{ message }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    <p>{% trans "Citable mechanics reference." %} · <a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">robots.txt</a></p>
+    <p class="net-foot">
+      <a href="/network/digest/">{% trans "Mechanics Digest" %}</a> ·
+      <a href="/network/journal/">{% trans "Design Journal" %}</a> ·
+      <a href="/network/fieldnotes/">{% trans "Studio Fieldnotes" %}</a>
+    </p>
+  </footer>
+</body>
+</html>

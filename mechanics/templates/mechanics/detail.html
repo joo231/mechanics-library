@@ -1,0 +1,233 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{{ mechanic.title }} — {% trans "Mechanics Library" %}{% endblock %}
+{% block meta_description %}{{ mechanic.one_liner }}{% endblock %}
+{% block og_title %}{{ mechanic.title }} — {% trans "Mechanics Library" %}{% endblock %}
+{% block og_description %}{{ mechanic.one_liner }}{% endblock %}
+{% block twitter_title %}{{ mechanic.title }}{% endblock %}
+{% block twitter_description %}{{ mechanic.one_liner }}{% endblock %}
+{% block content %}
+<article class="article">
+  <header class="article-head shelf-frame texture-{{ texture }}">
+    <div class="hero-meta">
+      <a class="pill" href="{{ mechanic.category.get_absolute_url }}">{{ mechanic.category.name }}</a>
+      <span class="pill">{{ mechanic.get_complexity_display }}</span>
+    </div>
+    <h1>{{ mechanic.title }}</h1>
+    <p class="one-liner">{{ mechanic.one_liner }}</p>
+
+    <section class="react-panel" aria-label="{% trans "Reactions" %}">
+      <div class="react-stats">
+        <span class="react-stat" title="{% trans "Likes" %}">♥ {{ mechanic.likes_count }}</span>
+        <span class="react-stat" title="{% trans "Rating" %}">★ {{ mechanic.rating_avg }} <small>({{ mechanic.rating_count }})</small></span>
+        <a class="react-stat" href="#comments">{% trans "Comments" %} · {{ comments|length }}</a>
+      </div>
+
+      {% if user.is_authenticated %}
+      <div class="react-actions">
+        <form method="post" action="{% url 'mechanics:like' mechanic.slug %}">{% csrf_token %}
+          <button class="react-btn {% if is_liked %}is-on{% endif %}" type="submit">
+            {% if is_liked %}♥ {% trans "Liked" %}{% else %}♡ {% trans "Like" %}{% endif %}
+          </button>
+        </form>
+        <form method="post" action="{% url 'mechanics:favorite' mechanic.slug %}">{% csrf_token %}
+          <button class="react-btn {% if is_favorited %}is-on{% endif %}" type="submit">
+            {% if is_favorited %}★ {% trans "Saved" %}{% else %}☆ {% trans "Save" %}{% endif %}
+          </button>
+        </form>
+      </div>
+      <form method="post" action="{% url 'mechanics:rate' mechanic.slug %}" class="rate-box">{% csrf_token %}
+        <span class="rate-label">{% trans "Your rating" %}</span>
+        <div class="rate-stars">
+          {% for s in rating_choices %}
+          <button class="star-btn {% if user_rating == s %}is-on{% endif %}" name="score" value="{{ s }}" type="submit" aria-label="{{ s }}">
+            {% if user_rating and user_rating >= s %}★{% else %}☆{% endif %}
+          </button>
+          {% endfor %}
+        </div>
+      </form>
+      {% else %}
+      <a class="react-btn react-cta" href="{% url 'mechanics:login' %}?next={{ request.path }}">{% trans "Sign in to react" %}</a>
+      {% endif %}
+    </section>
+  </header>
+
+  <div class="layout-2">
+    <div>
+      <section class="panel">
+        <h2>{% trans "Definition" %}</h2>
+        <p>{{ mechanic.definition }}</p>
+      </section>
+
+      {% with steps=mechanic.steps %}
+      {% if steps %}
+      <section class="panel">
+        <h2>{% trans "How it works" %}</h2>
+        <div class="steps">
+          {% for step in steps %}
+          <div class="step"><div>{{ step }}</div></div>
+          {% endfor %}
+        </div>
+        {% if steps|length >= 2 and steps|length <= 5 %}
+        <div class="flow" aria-hidden="true">
+          {% for step in steps %}
+          <span class="flow-node">{{ forloop.counter }}</span>
+          {% if not forloop.last %}<span class="flow-arrow">→</span>{% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% if mechanic.player_feeling %}
+      <section class="panel callout">
+        <h2>{% trans "Player feeling" %}</h2>
+        <p>{{ mechanic.player_feeling }}</p>
+      </section>
+      {% endif %}
+
+      {% if mechanic.when_to_use %}
+      <section class="panel">
+        <h2>{% trans "When to use" %}</h2>
+        <p>{{ mechanic.when_to_use }}</p>
+      </section>
+      {% endif %}
+
+      {% if mechanic.deep_dive %}
+      <section class="panel">
+        <h2>{% trans "Deep dive" %}</h2>
+        <p class="prose">{{ mechanic.deep_dive }}</p>
+      </section>
+      {% endif %}
+
+      {% with exercises=mechanic.exercise_list %}
+      {% if exercises %}
+      <section class="panel">
+        <h2>{% trans "Study exercises" %}</h2>
+        <ul class="example-list">
+          {% for ex in exercises %}
+          <li>{{ ex }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% if mechanic.case_study %}
+      <section class="panel">
+        <h2>{% trans "Case study" %}</h2>
+        <p class="prose">{{ mechanic.case_study }}</p>
+      </section>
+      {% endif %}
+
+      {% with examples=mechanic.example_list %}
+      {% if examples %}
+      <section class="panel">
+        <h2>{% trans "Examples" %}</h2>
+        <ul class="example-list">
+          {% for ex in examples %}
+          <li>{{ ex }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% if mechanic.design_notes %}
+      <section class="panel">
+        <h2>{% trans "Design notes" %}</h2>
+        <p>{{ mechanic.design_notes }}</p>
+      </section>
+      {% endif %}
+
+      {% if mechanic.further_reading %}
+      <section class="panel">
+        <h2>{% trans "Further reading" %}</h2>
+        <p class="prose">{{ mechanic.further_reading }}</p>
+      </section>
+      {% endif %}
+
+      {% with cliches=mechanic.cliche_list %}
+      {% if cliches %}
+      <section class="panel callout">
+        <h2>{% trans "Clichés" %}</h2>
+        <ul class="example-list">
+          {% for c in cliches %}
+          <li>{{ c }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% with antis=mechanic.anti_pattern_list %}
+      {% if antis %}
+      <section class="panel callout warn">
+        <h2>{% trans "Anti-patterns" %}</h2>
+        <ul class="example-list">
+          {% for a in antis %}
+          <li>{{ a }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+      {% endwith %}
+
+      {% if mechanic.related.all %}
+      <section class="panel">
+        <h2>{% trans "Related" %}</h2>
+        <div class="grid">
+          {% for r in mechanic.related.all %}
+          <a class="card" href="{{ r.get_absolute_url }}">
+            <div class="kicker">{{ r.category.name }}</div>
+            <h3>{{ r.title }}</h3>
+            <p>{{ r.one_liner }}</p>
+          </a>
+          {% endfor %}
+        </div>
+      </section>
+      {% endif %}
+
+      <section class="panel comments-panel" id="comments">
+        <h2>{% trans "Comments" %} <span class="count-badge">{{ comments|length }}</span></h2>
+        {% if user.is_authenticated %}
+        <form class="comment-form" method="post" action="{% url 'mechanics:comment' mechanic.slug %}" enctype="application/x-www-form-urlencoded">{% csrf_token %}
+          {{ comment_form.body }}
+          <button class="btn comment-submit" type="submit">{% trans "Post comment" %}</button>
+        </form>
+        {% else %}
+        <p class="comment-login"><a class="react-btn react-cta" href="{% url 'mechanics:login' %}?next={{ request.path }}%23comments">{% trans "Sign in to comment" %}</a></p>
+        {% endif %}
+        <div class="comment-list">
+          {% for c in comments %}
+          <div class="comment">
+            <div class="meta"><strong>{{ c.user.username }}</strong> · {{ c.created_at|date:"d.m.Y H:i" }}</div>
+            <div class="prose">{{ c.body }}</div>
+          </div>
+          {% empty %}
+          <p class="comment-empty">{% trans "Be the first to comment." %}</p>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="glance panel">
+      <h2>{% trans "At a glance" %}</h2>
+      <div class="glance-row"><span>{% trans "Category" %}</span><strong>{{ mechanic.category.name }}</strong></div>
+      <div class="glance-row"><span>{% trans "Complexity" %}</span><strong>{{ mechanic.get_complexity_display }}</strong></div>
+      <div class="glance-row"><span>{% trans "Rating" %}</span><strong>{{ mechanic.rating_avg }} / 5</strong></div>
+      {% if mechanic.tags.all %}
+      <div>
+        <div class="glance-row" style="margin-bottom:0.4rem"><span>{% trans "Tags" %}</span><strong></strong></div>
+        <div class="chips">
+          {% for t in mechanic.tags.all %}
+          <a class="chip" href="{% url 'mechanics:search' %}?tag={{ t.slug }}">{{ t.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}

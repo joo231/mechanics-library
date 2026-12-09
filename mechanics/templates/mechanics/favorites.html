@@ -1,0 +1,20 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Favorites" %} — {% trans "Mechanics Library" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% trans "Favorites" %}</h1>
+  <p>{% trans "Mechanics you saved for later." %}</p>
+</section>
+<div class="grid">
+  {% for m in mechanics %}
+  <a class="card" href="{{ m.get_absolute_url }}">
+    <div class="kicker">{{ m.category.name }} · ★ {{ m.rating_avg }}</div>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.one_liner }}</p>
+  </a>
+  {% empty %}
+  <p>{% trans "No favorites yet." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

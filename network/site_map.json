@@ -1,0 +1,47 @@
+{
+  "hub": {
+    "id": "library",
+    "name_en": "Mechanics Library",
+    "name_ru": "Библиотека механик",
+    "tagline_en": "Citable cards for gameplay, design and story rules.",
+    "tagline_ru": "Цитируемые карточки игровых, дизайнерских и сюжетных правил.",
+    "path": "/",
+    "local_url": "http://127.0.0.1:8000/",
+    "prod_url": "https://mechanics-library.onrender.com/"
+  },
+  "sites": [
+    {
+      "id": "digest",
+      "name_en": "Mechanics Digest",
+      "name_ru": "Дайджест механик",
+      "kind": "news",
+      "tagline_en": "Weekly notes on what shipped, what broke, and what designers reused.",
+      "tagline_ru": "Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.",
+      "path": "/network/digest/",
+      "local_url": "http://127.0.0.1:8000/network/digest/",
+      "prod_url": "https://mechanics-digest.onrender.com/"
+    },
+    {
+      "id": "journal",
+      "name_en": "Design Journal",
+      "name_ru": "Журнал дизайна",
+      "kind": "articles",
+      "tagline_en": "Longer essays that unpack one mechanic without the textbook fog.",
+      "tagline_ru": "Длинные эссе: одна механика без учебникового тумана.",
+      "path": "/network/journal/",
+      "local_url": "http://127.0.0.1:8000/network/journal/",
+      "prod_url": "https://mechanics-journal.onrender.com/"
+    },
+    {
+      "id": "fieldnotes",
+      "name_en": "Studio Fieldnotes",
+      "name_ru": "Полевые заметки",
+      "kind": "guides",
+      "tagline_en": "Short studio drills you can run in a greybox before lunch.",
+      "tagline_ru": "Короткие студийные упражнения, которые можно прогнать в greybox до обеда.",
+      "path": "/network/fieldnotes/",
+      "local_url": "http://127.0.0.1:8000/network/fieldnotes/",
+      "prod_url": "https://mechanics-fieldnotes.onrender.com/"
+    }
+  ]
+}

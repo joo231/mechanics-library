@@ -1,0 +1,24 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{{ category.name }} — {% trans "Mechanics Library" %}{% endblock %}
+{% block content %}
+<section class="hero shelf-frame texture-{{ texture }}">
+  <div class="hero-meta">
+    <span class="pill">{{ category.get_kind_display }}</span>
+    <span class="pill">{{ mechanics|length }} {% trans "mechanics" %}</span>
+  </div>
+  <h1>{% if category.icon %}{{ category.icon }} {% endif %}{{ category.name }}</h1>
+  <p>{{ category.summary }}</p>
+</section>
+<div class="grid">
+  {% for m in mechanics %}
+  <a class="card" href="{{ m.get_absolute_url }}">
+    <div class="kicker">{{ m.get_complexity_display }}</div>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.one_liner }}</p>
+  </a>
+  {% empty %}
+  <p>{% trans "This shelf is empty for now." %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

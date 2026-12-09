@@ -1,0 +1,247 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 21:05+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Mechanics Library"
+msgstr "Mechanics Library"
+
+msgid ""
+"Open library of gameplay, design and narrative mechanics with a public "
+"API."
+msgstr ""
+"Open library of gameplay, design and narrative mechanics with a public "
+"API."
+
+msgid "Catalog"
+msgstr "Catalog"
+
+msgid "Citable mechanics reference."
+msgstr "Citable mechanics reference."
+
+msgid "gameplay, design, narrative"
+msgstr "gameplay, design, narrative"
+
+msgid "cards"
+msgstr "cards"
+
+msgid ""
+"A clear catalog of gameplay, design and story mechanics. Each card is a "
+"short citable definition, a visual how-it-works flow, examples and "
+"related patterns."
+msgstr ""
+"A clear catalog of gameplay, design and story mechanics. Each card is a "
+"short citable definition, a visual how-it-works flow, examples and "
+"related patterns."
+
+msgid "Find a mechanic: stamina, branching, fog of war…"
+msgstr "Find a mechanic: stamina, branching, fog of war…"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Open API"
+msgstr "Open API"
+
+msgid "Shelves"
+msgstr "Shelves"
+
+msgid "Categories appear after seeding."
+msgstr "Categories appear after seeding."
+
+msgid "Featured"
+msgstr "Featured"
+
+msgid "Definition"
+msgstr "Definition"
+
+msgid "How it works"
+msgstr "How it works"
+
+msgid "Player feeling"
+msgstr "Player feeling"
+
+msgid "When to use"
+msgstr "When to use"
+
+msgid "Examples"
+msgstr "Examples"
+
+msgid "Design notes"
+msgstr "Design notes"
+
+msgid "Anti-patterns"
+msgstr "Anti-patterns"
+
+msgid "Related"
+msgstr "Related"
+
+msgid "At a glance"
+msgstr "At a glance"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "Complexity"
+msgstr "Complexity"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Also called"
+msgstr "Also called"
+
+msgid "mechanics"
+msgstr "mechanics"
+
+msgid "This shelf is empty for now."
+msgstr "This shelf is empty for now."
+
+msgid "Search by title, definition and tags."
+msgstr "Search by title, definition and tags."
+
+msgid "Query…"
+msgstr "Query…"
+
+msgid "All types"
+msgstr "All types"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Nothing found."
+msgstr "Nothing found."
+
+#, python-format
+msgid "page %(n)s / %(total)s"
+msgstr "page %(n)s / %(total)s"
+
+msgid "Gameplay"
+msgstr "Gameplay"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Narrative"
+msgstr "Narrative"
+
+msgid "Systems"
+msgstr "Systems"
+
+msgid "UX / interface"
+msgstr "UX / interface"
+
+msgid "Social / meta"
+msgstr "Social / meta"
+
+msgid "Economy"
+msgstr "Economy"
+
+msgid "Audio / rhythm"
+msgstr "Audio / rhythm"
+
+msgid "Other"
+msgstr "Other"
+
+msgid "Basic"
+msgstr "Basic"
+
+msgid "Medium"
+msgstr "Medium"
+
+msgid "Advanced"
+msgstr "Advanced"
+
+msgid "API"
+msgstr "API"
+
+msgid "JSON API"
+msgstr "JSON API"
+
+msgid "Favorites"
+msgstr "Favorites"
+
+msgid "Log out"
+msgstr "Log out"
+
+msgid "Log in"
+msgstr "Log in"
+
+msgid "Sign up"
+msgstr "Sign up"
+
+msgid "Like"
+msgstr "Like"
+
+msgid "Unlike"
+msgstr "Unlike"
+
+msgid "Favorite"
+msgstr "Favorite"
+
+msgid "Unfavorite"
+msgstr "Unfavorite"
+
+msgid "Log in to like, rate and comment"
+msgstr "Log in to like, rate and comment"
+
+msgid "Comments"
+msgstr "Comments"
+
+msgid "Post comment"
+msgstr "Post comment"
+
+msgid "Plain text only. No uploads. Rate-limited."
+msgstr "Plain text only. No uploads. Rate-limited."
+
+msgid "Log in to comment"
+msgstr "Log in to comment"
+
+msgid "No comments yet."
+msgstr "No comments yet."
+
+msgid "Study exercises"
+msgstr "Study exercises"
+
+msgid "Case study"
+msgstr "Case study"
+
+msgid "Further reading"
+msgstr "Further reading"
+
+msgid "Deep dive"
+msgstr "Deep dive"
+
+msgid "Clichés"
+msgstr "Clichés"
+
+msgid "study hours"
+msgstr "study hours"
+
+msgid "Create account"
+msgstr "Create account"
+
+msgid "Already have an account? Log in"
+msgstr "Already have an account? Log in"
+
+msgid "Need an account? Sign up"
+msgstr "Need an account? Sign up"
+
+msgid "Create an account to favorite, rate and comment. No file uploads."
+msgstr "Create an account to favorite, rate and comment. No file uploads."
+
+msgid "Mechanics you saved for later."
+msgstr "Mechanics you saved for later."
+
+msgid "No favorites yet."
+msgstr "No favorites yet."
+

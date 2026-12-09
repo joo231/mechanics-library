@@ -1,0 +1,37 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Catalog" %} — {% trans "Mechanics Library" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>{% trans "Catalog" %}</h1>
+  <p>{% trans "Search by title, definition and tags." %}</p>
+  <form class="searchbar" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="{% trans "Query…" %}">
+    <select name="kind">
+      <option value="">{% trans "All types" %}</option>
+      {% for value, label in kinds %}
+      <option value="{{ value }}" {% if kind == value %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">{% trans "Filter" %}</button>
+  </form>
+</section>
+<div class="grid">
+  {% for m in mechanics %}
+  <a class="card" href="{{ m.get_absolute_url }}">
+    <div class="kicker">{{ m.category.name }}</div>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.one_liner }}</p>
+  </a>
+  {% empty %}
+  <p>{% trans "Nothing found." %}</p>
+  {% endfor %}
+</div>
+{% if is_paginated %}
+<p style="margin-top:1.5rem">
+  {% if page_obj.has_previous %}<a href="?q={{ q }}&kind={{ kind }}&page={{ page_obj.previous_page_number }}">←</a>{% endif %}
+  {% blocktrans with n=page_obj.number total=page_obj.paginator.num_pages %}page {{ n }} / {{ total }}{% endblocktrans %}
+  {% if page_obj.has_next %}<a href="?q={{ q }}&kind={{ kind }}&page={{ page_obj.next_page_number }}">→</a>{% endif %}
+</p>
+{% endif %}
+{% endblock %}

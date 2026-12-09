@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: mechanics-library
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python tools/build_network_sites.py && python manage.py migrate && python manage.py seed_mechanics && python manage.py compile_locales && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com"
+
+  - type: web
+    name: mechanics-digest
+    runtime: static
+    plan: free
+    buildCommand: python tools/build_network_sites.py
+    staticPublishPath: network/dist/digest
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  - type: web
+    name: mechanics-journal
+    runtime: static
+    plan: free
+    buildCommand: python tools/build_network_sites.py
+    staticPublishPath: network/dist/journal
+
+  - type: web
+    name: mechanics-fieldnotes
+    runtime: static
+    plan: free
+    buildCommand: python tools/build_network_sites.py
+    staticPublishPath: network/dist/fieldnotes

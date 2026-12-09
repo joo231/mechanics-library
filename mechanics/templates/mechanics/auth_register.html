@@ -1,0 +1,15 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sign up" %} — {% trans "Mechanics Library" %}{% endblock %}
+{% block content %}
+<section class="hero auth-card">
+  <h1>{% trans "Sign up" %}</h1>
+  <p>{% trans "Create an account to save, rate and comment." %}</p>
+  <form method="post" action="{% url 'mechanics:register' %}" enctype="application/x-www-form-urlencoded">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">{% trans "Create account" %}</button>
+  </form>
+  <p><a href="{% url 'mechanics:login' %}">{% trans "Already have an account? Log in" %}</a></p>
+</section>
+{% endblock %}

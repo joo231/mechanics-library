@@ -1,0 +1,242 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 21:05+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Mechanics Library"
+msgstr "机制图书馆"
+
+msgid ""
+"Open library of gameplay, design and narrative mechanics with a public "
+"API."
+msgstr "开放的玩法、设计与叙事机制库，提供公共 API。"
+
+msgid "Catalog"
+msgstr "目录"
+
+msgid "Citable mechanics reference."
+msgstr "可引用的机制参考。"
+
+msgid "gameplay, design, narrative"
+msgstr "玩法、设计、叙事"
+
+msgid "cards"
+msgstr "卡片"
+
+msgid ""
+"A clear catalog of gameplay, design and story mechanics. Each card is a "
+"short citable definition, a visual how-it-works flow, examples and "
+"related patterns."
+msgstr "清晰的玩法、设计与故事机制目录。每张卡片都有简短定义、可视化流程、示例和相关模式。"
+
+msgid "Find a mechanic: stamina, branching, fog of war…"
+msgstr "查找机制：stamina、branching、fog of war…"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Open API"
+msgstr "打开 API"
+
+msgid "Shelves"
+msgstr "分类架"
+
+msgid "Categories appear after seeding."
+msgstr "种子数据后会出现分类。"
+
+msgid "Featured"
+msgstr "精选"
+
+msgid "Definition"
+msgstr "定义"
+
+msgid "How it works"
+msgstr "如何运作"
+
+msgid "Player feeling"
+msgstr "玩家感受"
+
+msgid "When to use"
+msgstr "何时使用"
+
+msgid "Examples"
+msgstr "示例"
+
+msgid "Design notes"
+msgstr "设计备注"
+
+msgid "Anti-patterns"
+msgstr "反模式"
+
+msgid "Related"
+msgstr "相关"
+
+msgid "At a glance"
+msgstr "一览"
+
+msgid "Category"
+msgstr "分类"
+
+msgid "Complexity"
+msgstr "复杂度"
+
+msgid "Tags"
+msgstr "标签"
+
+msgid "Also called"
+msgstr "别称"
+
+msgid "mechanics"
+msgstr "机制"
+
+msgid "This shelf is empty for now."
+msgstr "这个分类暂时为空。"
+
+msgid "Search by title, definition and tags."
+msgstr "按标题、定义和标签搜索。"
+
+msgid "Query…"
+msgstr "查询…"
+
+msgid "All types"
+msgstr "全部类型"
+
+msgid "Filter"
+msgstr "筛选"
+
+msgid "Nothing found."
+msgstr "未找到内容。"
+
+#, python-format
+msgid "page %(n)s / %(total)s"
+msgstr "第 %(n)s / %(total)s 页"
+
+msgid "Gameplay"
+msgstr "玩法"
+
+msgid "Design"
+msgstr "设计"
+
+msgid "Narrative"
+msgstr "叙事"
+
+msgid "Systems"
+msgstr "系统"
+
+msgid "UX / interface"
+msgstr "UX / 界面"
+
+msgid "Social / meta"
+msgstr "社交 / 元"
+
+msgid "Economy"
+msgstr "经济"
+
+msgid "Audio / rhythm"
+msgstr "音频 / 节奏"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Basic"
+msgstr "基础"
+
+msgid "Medium"
+msgstr "中等"
+
+msgid "Advanced"
+msgstr "进阶"
+
+msgid "API"
+msgstr "API"
+
+msgid "JSON API"
+msgstr "JSON API"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Log out"
+msgstr "退出"
+
+msgid "Log in"
+msgstr "登录"
+
+msgid "Sign up"
+msgstr "注册"
+
+msgid "Like"
+msgstr "点赞"
+
+msgid "Unlike"
+msgstr "取消点赞"
+
+msgid "Favorite"
+msgstr "收藏"
+
+msgid "Unfavorite"
+msgstr "取消收藏"
+
+msgid "Log in to like, rate and comment"
+msgstr "登录后可点赞、评分和评论"
+
+msgid "Comments"
+msgstr "评论"
+
+msgid "Post comment"
+msgstr "发布"
+
+msgid "Plain text only. No uploads. Rate-limited."
+msgstr "仅纯文本，禁止上传，有频率限制。"
+
+msgid "Log in to comment"
+msgstr "登录后评论"
+
+msgid "No comments yet."
+msgstr "暂无评论。"
+
+msgid "Study exercises"
+msgstr "练习"
+
+msgid "Case study"
+msgstr "案例"
+
+msgid "Further reading"
+msgstr "延伸阅读"
+
+msgid "Deep dive"
+msgstr "深入"
+
+msgid "Clichés"
+msgstr "俗套"
+
+msgid "study hours"
+msgstr "学习小时"
+
+msgid "Create account"
+msgstr "创建账户"
+
+msgid "Already have an account? Log in"
+msgstr "已有账户？登录"
+
+msgid "Need an account? Sign up"
+msgstr "没有账户？注册"
+
+msgid "Create an account to favorite, rate and comment. No file uploads."
+msgstr "注册后可收藏、评分和评论。禁止上传文件。"
+
+msgid "Mechanics you saved for later."
+msgstr "你收藏的机制。"
+
+msgid "No favorites yet."
+msgstr "暂无收藏。"
+

@@ -1,0 +1,247 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 21:05+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Mechanics Library"
+msgstr "Mechanik-Bibliothek"
+
+msgid ""
+"Open library of gameplay, design and narrative mechanics with a public "
+"API."
+msgstr ""
+"Offene Bibliothek für Gameplay-, Design- und Narrativ-Mechaniken mit "
+"öffentlicher API."
+
+msgid "Catalog"
+msgstr "Katalog"
+
+msgid "Citable mechanics reference."
+msgstr "Zitierbares Mechanik-Nachschlagewerk."
+
+msgid "gameplay, design, narrative"
+msgstr "Gameplay, Design, Narrativ"
+
+msgid "cards"
+msgstr "Karten"
+
+msgid ""
+"A clear catalog of gameplay, design and story mechanics. Each card is a "
+"short citable definition, a visual how-it-works flow, examples and "
+"related patterns."
+msgstr ""
+"Ein klarer Katalog von Gameplay-, Design- und Story-Mechaniken. Jede "
+"Karte ist eine kurze Definition, ein visueller Ablauf, Beispiele und "
+"verwandte Muster."
+
+msgid "Find a mechanic: stamina, branching, fog of war…"
+msgstr "Mechanik finden: stamina, branching, fog of war…"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Open API"
+msgstr "API öffnen"
+
+msgid "Shelves"
+msgstr "Regale"
+
+msgid "Categories appear after seeding."
+msgstr "Kategorien erscheinen nach dem Seed."
+
+msgid "Featured"
+msgstr "Empfohlen"
+
+msgid "Definition"
+msgstr "Definition"
+
+msgid "How it works"
+msgstr "So funktioniert es"
+
+msgid "Player feeling"
+msgstr "Spielergefühl"
+
+msgid "When to use"
+msgstr "Wann einsetzen"
+
+msgid "Examples"
+msgstr "Beispiele"
+
+msgid "Design notes"
+msgstr "Design-Notizen"
+
+msgid "Anti-patterns"
+msgstr "Anti-Patterns"
+
+msgid "Related"
+msgstr "Verwandt"
+
+msgid "At a glance"
+msgstr "Auf einen Blick"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Complexity"
+msgstr "Komplexität"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "Also called"
+msgstr "Auch genannt"
+
+msgid "mechanics"
+msgstr "Mechaniken"
+
+msgid "This shelf is empty for now."
+msgstr "Dieses Regal ist noch leer."
+
+msgid "Search by title, definition and tags."
+msgstr "Suche nach Titel, Definition und Tags."
+
+msgid "Query…"
+msgstr "Anfrage…"
+
+msgid "All types"
+msgstr "Alle Typen"
+
+msgid "Filter"
+msgstr "Filtern"
+
+msgid "Nothing found."
+msgstr "Nichts gefunden."
+
+#, python-format
+msgid "page %(n)s / %(total)s"
+msgstr "Seite %(n)s / %(total)s"
+
+msgid "Gameplay"
+msgstr "Gameplay"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Narrative"
+msgstr "Narrativ"
+
+msgid "Systems"
+msgstr "Systeme"
+
+msgid "UX / interface"
+msgstr "UX / Interface"
+
+msgid "Social / meta"
+msgstr "Sozial / Meta"
+
+msgid "Economy"
+msgstr "Wirtschaft"
+
+msgid "Audio / rhythm"
+msgstr "Audio / Rhythmus"
+
+msgid "Other"
+msgstr "Sonstiges"
+
+msgid "Basic"
+msgstr "Basis"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Advanced"
+msgstr "Fortgeschritten"
+
+msgid "API"
+msgstr "API"
+
+msgid "JSON API"
+msgstr "JSON API"
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Sign up"
+msgstr "Registrieren"
+
+msgid "Like"
+msgstr "Gefällt mir"
+
+msgid "Unlike"
+msgstr "Gefällt mir nicht mehr"
+
+msgid "Favorite"
+msgstr "Favorit"
+
+msgid "Unfavorite"
+msgstr "Aus Favoriten"
+
+msgid "Log in to like, rate and comment"
+msgstr "Anmelden zum Bewerten und Kommentieren"
+
+msgid "Comments"
+msgstr "Kommentare"
+
+msgid "Post comment"
+msgstr "Senden"
+
+msgid "Plain text only. No uploads. Rate-limited."
+msgstr "Nur Klartext. Keine Uploads. Rate-Limit."
+
+msgid "Log in to comment"
+msgstr "Anmelden zum Kommentieren"
+
+msgid "No comments yet."
+msgstr "Noch keine Kommentare."
+
+msgid "Study exercises"
+msgstr "Übungen"
+
+msgid "Case study"
+msgstr "Fallstudie"
+
+msgid "Further reading"
+msgstr "Weiterlesen"
+
+msgid "Deep dive"
+msgstr "Vertiefung"
+
+msgid "Clichés"
+msgstr "Klischees"
+
+msgid "study hours"
+msgstr "Lernstunden"
+
+msgid "Create account"
+msgstr "Konto erstellen"
+
+msgid "Already have an account? Log in"
+msgstr "Schon ein Konto? Anmelden"
+
+msgid "Need an account? Sign up"
+msgstr "Kein Konto? Registrieren"
+
+msgid "Create an account to favorite, rate and comment. No file uploads."
+msgstr "Konto für Favoriten, Bewertungen und Kommentare. Keine Uploads."
+
+msgid "Mechanics you saved for later."
+msgstr "Gespeicherte Mechaniken."
+
+msgid "No favorites yet."
+msgstr "Noch keine Favoriten."
+

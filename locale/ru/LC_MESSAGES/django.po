@@ -1,0 +1,298 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-09 21:05+1000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+msgid "Mechanics Library"
+msgstr "Библиотека механик"
+
+msgid ""
+"Open library of gameplay, design and narrative mechanics with a public "
+"API."
+msgstr ""
+"Открытая библиотека игровых, дизайнерских и сюжетных механик с публичным "
+"API."
+
+msgid "Catalog"
+msgstr "Каталог"
+
+msgid "Citable mechanics reference."
+msgstr "Цитируемый справочник механик."
+
+msgid "gameplay, design, narrative"
+msgstr "игровые, дизайнерские, сюжетные"
+
+msgid "cards"
+msgstr "карточек"
+
+msgid ""
+"A clear catalog of gameplay, design and story mechanics. Each card is a "
+"short citable definition, a visual how-it-works flow, examples and "
+"related patterns."
+msgstr ""
+"Понятный каталог игровых, дизайнерских и сюжетных механик. Каждая "
+"карточка — короткая цитируемая формулировка, наглядный поток «как "
+"работает», примеры и связи."
+
+msgid "Find a mechanic: stamina, branching, fog of war…"
+msgstr "Найти механику: stamina, branching, fog of war…"
+
+msgid "Search"
+msgstr "Искать"
+
+msgid "Open API"
+msgstr "Открыть API"
+
+msgid "Shelves"
+msgstr "Полки"
+
+msgid "Categories appear after seeding."
+msgstr "Категории появятся после сида."
+
+msgid "Featured"
+msgstr "Избранное"
+
+msgid "Definition"
+msgstr "Определение"
+
+msgid "How it works"
+msgstr "Как работает"
+
+msgid "Player feeling"
+msgstr "Что чувствует игрок"
+
+msgid "When to use"
+msgstr "Когда использовать"
+
+msgid "Examples"
+msgstr "Примеры"
+
+msgid "Design notes"
+msgstr "Заметки дизайнеру"
+
+msgid "Anti-patterns"
+msgstr "Антипаттерны"
+
+msgid "Related"
+msgstr "Связанные"
+
+msgid "At a glance"
+msgstr "Коротко"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "Complexity"
+msgstr "Сложность"
+
+msgid "Tags"
+msgstr "Теги"
+
+msgid "Also called"
+msgstr "Также называют"
+
+msgid "mechanics"
+msgstr "механик"
+
+msgid "This shelf is empty for now."
+msgstr "В этой полке пока пусто."
+
+msgid "Search by title, definition and tags."
+msgstr "Поиск по названию, определению и тегам."
+
+msgid "Query…"
+msgstr "Запрос…"
+
+msgid "All types"
+msgstr "Все типы"
+
+msgid "Filter"
+msgstr "Фильтровать"
+
+msgid "Nothing found."
+msgstr "Ничего не найдено."
+
+#, python-format
+msgid "page %(n)s / %(total)s"
+msgstr "стр. %(n)s / %(total)s"
+
+msgid "Gameplay"
+msgstr "Игровая"
+
+msgid "Design"
+msgstr "Дизайнерская"
+
+msgid "Narrative"
+msgstr "Сюжетная"
+
+msgid "Systems"
+msgstr "Системная"
+
+msgid "UX / interface"
+msgstr "UX / интерфейс"
+
+msgid "Social / meta"
+msgstr "Социальная / мета"
+
+msgid "Economy"
+msgstr "Экономика"
+
+msgid "Audio / rhythm"
+msgstr "Аудио / ритм"
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "Basic"
+msgstr "Базовая"
+
+msgid "Medium"
+msgstr "Средняя"
+
+msgid "Advanced"
+msgstr "Продвинутая"
+
+msgid "API"
+msgstr "API"
+
+msgid "JSON API"
+msgstr "JSON API"
+
+msgid "Favorites"
+msgstr "Избранное"
+
+msgid "Log out"
+msgstr "Выйти"
+
+msgid "Log in"
+msgstr "Войти"
+
+msgid "Sign up"
+msgstr "Регистрация"
+
+msgid "Like"
+msgstr "Нравится"
+
+msgid "Liked"
+msgstr "Нравится"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Saved"
+msgstr "Сохранено"
+
+msgid "Likes"
+msgstr "Лайки"
+
+msgid "Rating"
+msgstr "Оценка"
+
+msgid "Reactions"
+msgstr "Реакции"
+
+msgid "Your rating"
+msgstr "Ваша оценка"
+
+msgid "Sign in to react"
+msgstr "Войдите, чтобы оценить"
+
+msgid "Sign in to comment"
+msgstr "Войдите, чтобы комментировать"
+
+msgid "Comments"
+msgstr "Комментарии"
+
+msgid "Post comment"
+msgstr "Отправить"
+
+msgid "Write a comment…"
+msgstr "Напишите комментарий…"
+
+msgid "Be the first to comment."
+msgstr "Напишите первый комментарий."
+
+msgid "Unlike"
+msgstr "Убрать лайк"
+
+msgid "Favorite"
+msgstr "В избранное"
+
+msgid "Unfavorite"
+msgstr "Убрать из избранного"
+
+msgid "Log in to like, rate and comment"
+msgstr "Войдите, чтобы лайкать, оценивать и комментировать"
+
+msgid "Log in to comment"
+msgstr "Войдите, чтобы комментировать"
+
+msgid "No comments yet."
+msgstr "Комментариев пока нет."
+
+msgid "Please wait before commenting again."
+msgstr "Подождите немного перед следующим комментарием."
+
+msgid "Study exercises"
+msgstr "Упражнения"
+
+msgid "Case study"
+msgstr "Кейс"
+
+msgid "Further reading"
+msgstr "Что посмотреть дальше"
+
+msgid "Deep dive"
+msgstr "Разбор"
+
+msgid "Clichés"
+msgstr "Клише"
+
+msgid "study hours"
+msgstr "часов изучения"
+
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+msgid "Already have an account? Log in"
+msgstr "Уже есть аккаунт? Войти"
+
+msgid "Need an account? Sign up"
+msgstr "Нет аккаунта? Регистрация"
+
+msgid "Create an account to save, rate and comment."
+msgstr "Создайте аккаунт, чтобы сохранять, оценивать и комментировать."
+
+msgid "Open library of gameplay, design and narrative mechanics."
+msgstr "Открытая библиотека игровых, дизайнерских и сюжетных механик."
+
+msgid "Gameplay, design and story mechanics — short definitions, examples, and how each one works."
+msgstr "Игровые, дизайнерские и сюжетные механики — короткие определения, примеры и как это работает."
+
+msgid "No shelves yet."
+msgstr "Полок пока нет."
+
+msgid "Mechanics Digest"
+msgstr "Дайджест механик"
+
+msgid "Design Journal"
+msgstr "Журнал дизайна"
+
+msgid "Studio Fieldnotes"
+msgstr "Полевые заметки"
+
+msgid "Mechanics you saved for later."
+msgstr "Механики, которые вы сохранили."
+
+msgid "No favorites yet."
+msgstr "В избранном пока пусто."
+

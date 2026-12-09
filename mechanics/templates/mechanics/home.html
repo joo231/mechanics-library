@@ -1,0 +1,45 @@
+{% extends "mechanics/base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Mechanics Library" %} — {% trans "gameplay, design, narrative" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-meta">
+    <span class="pill">{{ total }} {% trans "cards" %}</span>
+    <span class="pill">{% trans "API" %}</span>
+  </div>
+  <h1>{% trans "Mechanics Library" %}</h1>
+  <p>
+    {% trans "Gameplay, design and story mechanics — short definitions, examples, and how each one works." %}
+  </p>
+  <form class="searchbar" action="{% url 'mechanics:search' %}" method="get">
+    <input type="search" name="q" placeholder="{% trans "Find a mechanic: stamina, branching, fog of war…" %}">
+    <button class="btn" type="submit">{% trans "Search" %}</button>
+    <a class="btn secondary" href="/api/mechanics/">{% trans "Open API" %}</a>
+  </form>
+</section>
+
+<h2 class="section-title">{% trans "Shelves" %}</h2>
+<div class="grid">
+  {% for c in categories %}
+  <a class="card shelf-frame texture-{{ c.texture|default:c.slug }}" href="{{ c.get_absolute_url }}">
+    {% if c.icon %}<div class="icon" aria-hidden="true">{{ c.icon }}</div>{% endif %}
+    <div class="kicker">{{ c.get_kind_display }} · {{ c.mechanics_count }}</div>
+    <h3>{{ c.name }}</h3>
+    <p>{{ c.summary }}</p>
+  </a>
+  {% empty %}
+  <p>{% trans "No shelves yet." %}</p>
+  {% endfor %}
+</div>
+
+<h2 class="section-title">{% trans "Featured" %}</h2>
+<div class="grid">
+  {% for m in featured %}
+  <a class="card" href="{{ m.get_absolute_url }}">
+    <div class="kicker">{{ m.category.name }} · ♥ {{ m.likes_count }}</div>
+    <h3>{{ m.title }}</h3>
+    <p>{{ m.one_liner }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
