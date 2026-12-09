@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Enemy Behavior Modes — Mechanics Library</title>
-<meta name="description" content="Enemy AI lives in one clear mode at a time: idle → fight → search.">
+<title>Режимы поведения ИИ — Mechanics Library</title>
+<meta name="description" content="ИИ врага в каждый момент в одном понятном режиме: покой → бой → поиск.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/state-machines.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Enemy Behavior Modes — Mechanics Library">
-<meta property="og:description" content="Enemy AI lives in one clear mode at a time: idle → fight → search.">
+<meta property="og:title" content="Режимы поведения ИИ — Mechanics Library">
+<meta property="og:description" content="ИИ врага в каждый момент в одном понятном режиме: покой → бой → поиск.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/state-machines.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 </head>
@@ -20,28 +20,28 @@
 </header>
 <main class="wrap">
 
-<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Systems &amp; rules</a> / Enemy Behavior Modes</p>
+<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Системы и правила</a> / Режимы поведения ИИ</p>
 <article>
-  <h1>Enemy Behavior Modes</h1>
-  <p class="one-liner">Enemy AI lives in one clear mode at a time: idle → fight → search.</p>
+  <h1>Режимы поведения ИИ</h1>
+  <p class="one-liner">ИИ врага в каждый момент в одном понятном режиме: покой → бой → поиск.</p>
   <div class="chips"><span class="chip">ai</span><span class="chip">systems</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Imagine a shooter guard. Most of the time he walks his route (idle). If he sees you, he fights. If he loses you, he searches, then goes back to idle.
+  <section class="panel"><h2>Определение</h2><div class="prose">Представьте охранника в шутере. Большую часть времени он ходит по маршруту (покой). Увидел вас — дерётся. Потерял из виду — ищет, потом снова спокойно патрулирует.
 
-That is all this card means: the AI has a short list of modes, and clear reasons to switch. Players can read the mode and plan. Programmers often call this a “state machine”, but the player-facing idea is simply readable modes.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Write 3–5 modes with one job each (idle, fight, search…).
-2) Write when the AI switches: saw player, lost player, timer ended.
-3) Make the mode visible: posture, voice, animation.
-4) After a mess (stun, stealth break), return to a known mode — never a mystery mood.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">“I know what he’s doing.” Pressure feels fair.</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">When enemies should be learnable, not randomly aggressive.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Start with only idle → fight → search. Ask a tester every few seconds: what is the enemy doing now? If they shrug, your cues are weak.
+Вся карточка про это: у ИИ короткий список режимов и понятные причины переключения. Игрок читает режим и планирует. В коде это часто называют «конечным автоматом», но по смыслу для игрока это просто читаемые режимы поведения.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Напишите 3–5 режимов с одной задачей каждый (покой, бой, поиск…).
+2) Напишите, когда ИИ переключается: увидел, потерял, вышло время.
+3) Сделайте режим видимым: поза, голос, анимация.
+4) После сбоя (оглушение, срыв стелса) верните ИИ в известный режим — не в «непонятное настроение».</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Я понимаю, что он делает». Давление ощущается честным.</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда врагов нужно уметь читать, а не получать случайную агрессию.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Начните только с цепочки покой → бой → поиск. Каждые несколько секунд спрашивайте тестера: что враг делает сейчас? Если пожимает плечами — намёков мало.
 
-Then break the scene on purpose: stun the enemy, break stealth, trigger a line of dialogue. After each break the AI should land in a named mode again.
+Потом специально ломайте сцену: оглушите врага, сорвите стелс, запустите реплику. После каждого сбоя ИИ снова должен оказаться в названном режиме.
 
-Use this when clarity matters most. If you need soft blended desires instead of hard modes, look at utility-style AI later.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Metal Gear alert phases
-- The Sims need modes
-- Shooter AI: idle → combat → search</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Guard that teleports from idle to perfect chase
-- Endless search with no give-up
-- Boss “phases” that play the same</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Too many near-identical modes
-- Mode changes with no visible cue
-- Fighting logic hidden inside “idle”</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">If you need a long paragraph to explain one mode, split the mode.</div></section>
-  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-affinity-gate.html"><div class="kicker">related</div><h3>Affinity: soft gate (a lock that opens under a condition)</h3><p>Affinity as a gate: a soft take players usually grasp in about 35 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-affinity-meter.html"><div class="kicker">related</div><h3>Affinity: soft meter (a visible gauge of a resource or threat)</h3><p>Affinity as a meter: a soft take players usually grasp in about 39 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-affinity-ritual.html"><div class="kicker">related</div><h3>Affinity: soft ritual (a repeated ceremony with meaning)</h3><p>Affinity as a ritual: a soft take players usually grasp in about 35 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-affinity-season.html"><div class="kicker">related</div><h3>Affinity: soft season (a timed chapter of content and goals)</h3><p>Affinity as a season: a soft take players usually grasp in about 27 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-ambush-hub.html"><div class="kicker">related</div><h3>Ambush: soft hub (a center you leave and return to)</h3><p>Ambush as a hub: a soft take players usually grasp in about 39 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-ambush-puzzle.html"><div class="kicker">related</div><h3>Ambush: soft puzzle (a problem with a solvable structure)</h3><p>Ambush as a puzzle: a soft take players usually grasp in about 42 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-ambush-table.html"><div class="kicker">related</div><h3>Ambush: soft table (values and weights that drive outcomes)</h3><p>Ambush as a table: a soft take players usually grasp in about 40 seconds.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-anchor-contract.html"><div class="kicker">related</div><h3>Anchor: soft contract (an agreement with costs and payoffs)</h3><p>Anchor as a contract: a soft take players usually grasp in about 57 seconds.</p></a></div>
+Этот подход берут, когда важнее всего ясность. Если нужны мягкие смешанные «желания» вместо жёстких режимов — это уже другая схема ИИ.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Фазы тревоги в Metal Gear
+- Режимы потребностей в The Sims
+- ИИ шутеров: покой → бой → поиск</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Охранник, который из покоя сразу идеально вас находит
+- Бесконечный поиск без отказа
+- «Фазы» босса, которые играют одинаково</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Слишком много почти одинаковых режимов
+- Смена режима без видимого намёка
+- Боевая логика, спрятанная внутри «покоя»</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">Если один режим объясняется длинным абзацем — разбейте его на два.</div></section>
+  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-auction-budget.html"><div class="kicker">related</div><h3>Аукцион: мягкий бюджет (ограниченный запас, который тратят)</h3><p>Мягкий приём про аукцион: игрок читает его через бюджет примерно за 30 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-auction-marketplace.html"><div class="kicker">related</div><h3>Аукцион: мягкий рынок (место обмена ценности)</h3><p>Мягкий приём про аукцион: игрок читает его через рынок примерно за 36 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-auction-ledger.html"><div class="kicker">related</div><h3>Аукцион: мягкий учёт (учёт поступков и долгов)</h3><p>Мягкий приём про аукцион: игрок читает его через учёт примерно за 22 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-aura-mask.html"><div class="kicker">related</div><h3>Аура: мягкая маска (то, что скрывает или меняет роль)</h3><p>Мягкий приём про аура: игрок читает его через маску примерно за 53 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-aura-loop.html"><div class="kicker">related</div><h3>Аура: мягкая петля (цикл, который повторяют)</h3><p>Мягкий приём про аура: игрок читает его через петлю примерно за 27 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-aura-protocol.html"><div class="kicker">related</div><h3>Аура: мягкий протокол (фиксированная последовательность)</h3><p>Мягкий приём про аура: игрок читает его через протокол примерно за 27 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-aura-raid.html"><div class="kicker">related</div><h3>Аура: мягкий рейд (согласованный групповой штурм)</h3><p>Мягкий приём про аура: игрок читает его через рейд примерно за 41 секунд.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/soft-boomerang-budget.html"><div class="kicker">related</div><h3>Бумеранг: мягкий бюджет (ограниченный запас, который тратят)</h3><p>Мягкий приём про бумеранг: игрок читает его через бюджет примерно за 29 секунд.</p></a></div>
 </article>
 
 </main>

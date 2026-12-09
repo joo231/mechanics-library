@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lag Compensation — Mechanics Library</title>
-<meta name="description" content="The server rewinds the world to the shooter’s shot moment so ping lies less.">
+<title>Компенсация задержки — Mechanics Library</title>
+<meta name="description" content="Сервер перематывает мир на момент выстрела стрелка, чтобы пинг меньше врал.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/lag-compensation.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lag Compensation — Mechanics Library">
-<meta property="og:description" content="The server rewinds the world to the shooter’s shot moment so ping lies less.">
+<meta property="og:title" content="Компенсация задержки — Mechanics Library">
+<meta property="og:description" content="Сервер перематывает мир на момент выстрела стрелка, чтобы пинг меньше врал.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/lag-compensation.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 </head>
@@ -20,22 +20,22 @@
 </header>
 <main class="wrap">
 
-<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Systems &amp; rules</a> / Lag Compensation</p>
+<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Системы и правила</a> / Компенсация задержки</p>
 <article>
-  <h1>Lag Compensation</h1>
-  <p class="one-liner">The server rewinds the world to the shooter’s shot moment so ping lies less.</p>
+  <h1>Компенсация задержки</h1>
+  <p class="one-liner">Сервер перематывает мир на момент выстрела стрелка, чтобы пинг меньше врал.</p>
   <div class="chips"><span class="chip">fairness</span><span class="chip">netcode</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">You shot what you saw. Delay means the target has already moved on the server. Compensation briefly rewinds positions and tests the hit.
+  <section class="panel"><h2>Определение</h2><div class="prose">Вы стреляли по тому, что видели. Из-за задержки на сервере цель уже в другом месте. Компенсация на короткое время возвращает позиции назад и проверяет попадание.
 
-Without it, online shooters punish you for someone else’s ping.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Explain “Lag Compensation” in one jargon-free sentence.
-2) Show it in a safe scene.
-3) Raise the cost of mistakes only after it is clear.
-4) Make success and failure easy to read.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">“Now I get the rule.”</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">When “Lag Compensation” solves a real player problem in your fantasy.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Sanity check for “Lag Compensation”: sketch one scene, say the rule in plain words, hand it to someone new. If they shrug, fix the tells before adding content.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Source-engine hitreg</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Dropping “Lag Compensation” into every level by checklist
-- Cloning a famous hit with no adaptation
-- Explaining with a text wall instead of play</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Shipping without a teaching moment
-- Hiding the cost of the choice
-- Spectacle instead of clarity</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">If a newcomer cannot retell the rule, simplify the signal first.</div></section>
-  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/authority-model.html"><div class="kicker">related</div><h3>Network Authority Model</h3><p>Who owns the truth of the world: usually the server; the client only presents.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/telegraphing.html"><div class="kicker">related</div><h3>Telegraphing</h3><p>An attack signals itself in advance — the player has time to answer.</p></a></div>
+Без этого онлайн-шутер наказывает за чужой пинг.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Объясните Компенсация задержки одним предложением без жаргона.
+2) Покажите в безопасной сцене.
+3) Поднимите цену ошибки, когда правило уже понятно.
+4) Дайте ясный сигнал успеха и провала.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь правило понятно».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда «Lag Compensation» реально закрывает проблему игрока в вашей фантазии.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Проверка «Lag Compensation»: одна сцена на бумаге, правило простыми словами, показ человеку со стороны. Если пожимает плечами — чините сигналы до наращивания контента.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Source-engine hitreg</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Lag Compensation» в каждый уровень для галочки
+- Копировать чужой хит без адаптации
+- Объяснять простынёй текста вместо показа</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Выпуск без обучающего момента
+- Скрытая цена выбора
+- Спектакль вместо ясности</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">Если новичок не пересказывает правило — сначала упростите сигнал.</div></section>
+  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/authority-model.html"><div class="kicker">related</div><h3>Модель авторитета сети</h3><p>Кто главный в споре о правде мира: обычно сервер, клиент только показывает.</p></a><a class="card" href="https://joo231.github.io/mechanics-library/library/m/telegraphing.html"><div class="kicker">related</div><h3>Телеграф удара</h3><p>Атака заранее сигналит о себе — игрок успевает ответить.</p></a></div>
 </article>
 
 </main>

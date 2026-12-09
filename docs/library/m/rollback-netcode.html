@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rollback Netcode — Mechanics Library</title>
-<meta name="description" content="The game predicts the opponent’s input, then quickly resimulates if the guess was wrong.">
+<title>Откатный неткод — Mechanics Library</title>
+<meta name="description" content="Игра угадывает ввод соперника, а при расхождении быстро пересчитывает кадры назад.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/rollback-netcode.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rollback Netcode — Mechanics Library">
-<meta property="og:description" content="The game predicts the opponent’s input, then quickly resimulates if the guess was wrong.">
+<meta property="og:title" content="Откатный неткод — Mechanics Library">
+<meta property="og:description" content="Игра угадывает ввод соперника, а при расхождении быстро пересчитывает кадры назад.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/rollback-netcode.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 </head>
@@ -20,23 +20,23 @@
 </header>
 <main class="wrap">
 
-<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Systems &amp; rules</a> / Rollback Netcode</p>
+<p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Системы и правила</a> / Откатный неткод</p>
 <article>
-  <h1>Rollback Netcode</h1>
-  <p class="one-liner">The game predicts the opponent’s input, then quickly resimulates if the guess was wrong.</p>
+  <h1>Откатный неткод</h1>
+  <p class="one-liner">Игра угадывает ввод соперника, а при расхождении быстро пересчитывает кадры назад.</p>
   <div class="chips"><span class="chip">fighting</span><span class="chip">netcode</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">In fighters, frames matter. Rollback does not wait for the packet: it keeps playing, then rewinds and resimulates when truth arrives.
+  <section class="panel"><h2>Определение</h2><div class="prose">В файтинге важны кадры. Rollback не ждёт пакет: продолжает бой, а когда приходит правда — отматывает и пересчитывает.
 
-Done well, delay almost vanishes; done poorly, the world stutters.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Explain “Rollback Netcode” in one jargon-free sentence.
-2) Show it in a safe scene.
-3) Raise the cost of mistakes only after it is clear.
-4) Make success and failure easy to read.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">“Now I get the rule.”</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">When “Rollback Netcode” solves a real player problem in your fantasy.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Sanity check for “Rollback Netcode”: sketch one scene, say the rule in plain words, hand it to someone new. If they shrug, fix the tells before adding content.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- GGPO
-- modern fighters</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Dropping “Rollback Netcode” into every level by checklist
-- Cloning a famous hit with no adaptation
-- Explaining with a text wall instead of play</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Shipping without a teaching moment
-- Hiding the cost of the choice
-- Spectacle instead of clarity</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">If a newcomer cannot retell the rule, simplify the signal first.</div></section>
-  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/input-buffering.html"><div class="kicker">related</div><h3>Input Buffering</h3><p>The game remembers a press a moment early and fires it on the first legal frame.</p></a></div>
+При хорошей реализации задержки почти не чувствуются; при плохой — мир «дёргается».</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Объясните Откатный неткод одним предложением без жаргона.
+2) Покажите в безопасной сцене.
+3) Поднимите цену ошибки, когда правило уже понятно.
+4) Дайте ясный сигнал успеха и провала.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь правило понятно».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда «Rollback Netcode» реально закрывает проблему игрока в вашей фантазии.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Проверка «Rollback Netcode»: одна сцена на бумаге, правило простыми словами, показ человеку со стороны. Если пожимает плечами — чините сигналы до наращивания контента.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- GGPO
+- modern fighters</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Rollback Netcode» в каждый уровень для галочки
+- Копировать чужой хит без адаптации
+- Объяснять простынёй текста вместо показа</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Выпуск без обучающего момента
+- Скрытая цена выбора
+- Спектакль вместо ясности</div></section><section class="panel"><h2>Заметки дизайна</h2><div class="prose">Если новичок не пересказывает правило — сначала упростите сигнал.</div></section>
+  <h2 class='section-title'>Связанные</h2><div class='grid'><a class="card" href="https://joo231.github.io/mechanics-library/library/m/input-buffering.html"><div class="kicker">related</div><h3>Буфер ввода</h3><p>Игра запоминает нажатие чуть заранее и выполняет его в первый законный кадр.</p></a></div>
 </article>
 
 </main>

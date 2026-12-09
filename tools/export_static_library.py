@@ -17,6 +17,8 @@ import django
 
 django.setup()
 
+from django.utils import translation  # noqa: E402
+
 from mechanics.models import Category, Mechanic  # noqa: E402
 
 OUT = ROOT / "docs" / "library"
@@ -111,6 +113,7 @@ def shell(title: str, description: str, canonical: str, body: str, active: str =
 
 
 def main() -> None:
+    translation.activate("ru")
     OUT.mkdir(parents=True, exist_ok=True)
     write(OUT / "site.css", CSS)
 
