@@ -547,9 +547,10 @@ def from_handcrafted(slug: str, data: dict) -> dict:
 
 
 def expand_combo(mod: str, stem: str, lens: str, category: str, complexity: int) -> dict:
-    # Keep slug stable; show what the card is about in the title.
+    # Keep slug stable; title names the idea + delivery shape.
     slug = slugify(f"{mod} {stem} {lens}")
-    title_en = f"{stem}: {mod.lower()} {lens.lower()}"
+    lens_hint = LENS_EN_HINT.get(lens, lens.lower())
+    title_en = f"{stem}: {mod.lower()} {lens.lower()} ({lens_hint})"
     title_ru = russian_title(mod, stem, lens)
     one_ru, one_en, def_ru, def_en = compose_definition(mod, stem, lens, category)
     how_ru, how_en = compose_how(title_en)
