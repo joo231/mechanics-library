@@ -12,28 +12,26 @@ services:
         generateValue: true
       - key: DJANGO_ALLOWED_HOSTS
         value: ".onrender.com"
+      - key: PYTHON_VERSION
+        value: "3.12.0"
 
   - type: web
     name: mechanics-digest
     runtime: static
     plan: free
-    buildCommand: python tools/build_network_sites.py
+    buildCommand: "true"
     staticPublishPath: network/dist/digest
-    headers:
-      - path: /*
-        name: X-Content-Type-Options
-        value: nosniff
 
   - type: web
     name: mechanics-journal
     runtime: static
     plan: free
-    buildCommand: python tools/build_network_sites.py
+    buildCommand: "true"
     staticPublishPath: network/dist/journal
 
   - type: web
     name: mechanics-fieldnotes
     runtime: static
     plan: free
-    buildCommand: python tools/build_network_sites.py
+    buildCommand: "true"
     staticPublishPath: network/dist/fieldnotes

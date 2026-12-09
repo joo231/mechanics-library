@@ -47,9 +47,22 @@ python manage.py runserver
 
 Язык API следует `Accept-Language` / cookie сессии.
 
+## Сеть сайтов
+
+Один хост (локально / Render web):
+
+- `/` — библиотека
+- `/network/digest/` — новости
+- `/network/journal/` — статьи
+- `/network/fieldnotes/` — студийные упражнения
+
+Сателлиты также собраны как статика в `network/dist/` для отдельных Render Static Site.
+
 ## Хостинг
 
-Подходит Render / PythonAnywhere / Fly.io.
+Репозиторий: https://github.com/joo231/mechanics-library  
+
+Blueprint: `render.yaml` (hub + 3 static). В [Render Dashboard](https://dashboard.render.com/select-repo?type=blueprint) → New → Blueprint → этот репозиторий.
 
 Переменные:
 
