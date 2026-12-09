@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск — Mechanics Library</title>
+<meta name="description" content="Поиск по каталогу механик.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://joo231.github.io/mechanics-library/library/search.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Поиск — Mechanics Library">
+<meta property="og:description" content="Поиск по каталогу механик.">
+<meta property="og:url" content="https://joo231.github.io/mechanics-library/library/search.html">
+<link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://joo231.github.io/mechanics-library/library/"><span class="brand-mark">M</span><span>Mechanics Library</span></a>
+  <nav class="nav"><a href="https://joo231.github.io/mechanics-library/library/" class="is-on">Библиотека</a><a href="https://joo231.github.io/mechanics-library/digest/">Дайджест</a><a href="https://joo231.github.io/mechanics-library/journal/">Журнал</a><a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a></nav>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <h1>Поиск по каталогу</h1>
+  <p>Локальный поиск по названию и короткому описанию.</p>
+  <div class="search"><input type="search" id="q" placeholder="Введите запрос…"></div>
+</section>
+<div class="grid" id="results"></div>
+<script>
+const base = "https://joo231.github.io/mechanics-library/library";
+fetch(base + '/search-index.json').then(r => r.json()).then(data => {
+  const box = document.getElementById('results');
+  const input = document.getElementById('q');
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) input.value = params.get('q');
+  function render() {
+    const q = (input.value || '').trim().toLowerCase();
+    const hits = !q ? data.slice(0, 48) : data.filter(x => (x.title + ' ' + x.one_liner + ' ' + x.category).toLowerCase().includes(q)).slice(0, 72);
+    box.innerHTML = hits.map(m => `<a class="card" href="${base}/m/${m.slug}.html"><div class="kicker">${m.category}</div><h3>${m.title}</h3><p>${m.one_liner}</p></a>`).join('') || '<p>Ничего не найдено.</p>';
+  }
+  input.addEventListener('input', render);
+  render();
+});
+</script>
+
+</main>
+<footer class="foot">
+  <p>Публичный каталог сети Mechanics Library. · <a href="https://joo231.github.io/mechanics-library/library/sitemap.xml">Sitemap</a> · <a href="https://joo231.github.io/mechanics-library/library/robots.txt">robots.txt</a></p>
+</footer>
+</body>
+</html>

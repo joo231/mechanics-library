@@ -1,0 +1,3 @@
+/* TEAM */
+Site: Mechanics Library
+Craft: game-design reference

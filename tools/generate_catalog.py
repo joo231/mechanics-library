@@ -261,6 +261,33 @@ LENS_EN_HINT = {
     "Tutorial": "a teaching stretch that installs a skill",
 }
 
+LENS_RU_HINT = {
+    "Loop": "цикл, который повторяют",
+    "Gate": "замок, который открывается при условии",
+    "Signal": "читаемый намёк до или после события",
+    "Budget": "ограниченный запас, который тратят",
+    "Curve": "как растёт и падает напряжение",
+    "Table": "таблица значений и весов",
+    "Grammar": "единый язык правил и намёков",
+    "Protocol": "фиксированная последовательность",
+    "Ritual": "повторяемый обряд со смыслом",
+    "Contract": "договор с ценой и наградой",
+    "Marketplace": "место обмена ценности",
+    "Arena": "замкнутое пространство конфликта",
+    "Hub": "центр, из которого уходят и возвращаются",
+    "Trail": "цепочка улик",
+    "Mask": "то, что скрывает или меняет роль",
+    "Meter": "видимый датчик ресурса или угрозы",
+    "Queue": "упорядоченная очередь событий",
+    "Ledger": "учёт поступков и долгов",
+    "Sandbox": "пространство для экспериментов",
+    "Puzzle": "задача с решаемой структурой",
+    "Duel": "сфокусированная дуэль один на один",
+    "Raid": "согласованный групповой штурм",
+    "Season": "ограниченная по времени глава",
+    "Tutorial": "отрезок обучения навыку",
+}
+
 TAG_BY_CAT = {
     "gameplay-loop": ["loop", "decision", "skill"],
     "systems": ["systems", "rules", "architecture"],
@@ -370,12 +397,15 @@ MOD_ADJ = {
 def russian_title(mod: str, stem: str, lens: str) -> str:
     stem_ru = STEM_RU.get(stem, stem.lower())
     lens_ru = LENS_RU.get(lens, lens.lower())
+    hint = LENS_RU_HINT.get(lens, "")
     gender = LENS_GENDER.get(lens_ru, "m")
     adj = MOD_ADJ.get(mod, {}).get(gender) or MOD_RU.get(mod, mod.lower())
     stem_cap = stem_ru[:1].upper() + stem_ru[1:]
     if adj.endswith("-"):
-        return f"{stem_cap}: {adj}{lens_ru}"
-    return f"{stem_cap}: {adj} {lens_ru}"
+        core = f"{stem_cap}: {adj}{lens_ru}"
+    else:
+        core = f"{stem_cap}: {adj} {lens_ru}"
+    return f"{core} ({hint})" if hint else core
 
 
 def ru_acc(word: str) -> str:

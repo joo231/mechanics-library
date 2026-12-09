@@ -65,11 +65,12 @@ python manage.py runserver
 **Уже в сети (GitHub Pages):**
 
 - сеть: https://joo231.github.io/mechanics-library/
+- **библиотека (хаб):** https://joo231.github.io/mechanics-library/library/
 - дайджест: https://joo231.github.io/mechanics-library/digest/
 - журнал: https://joo231.github.io/mechanics-library/journal/
 - полевые заметки: https://joo231.github.io/mechanics-library/fieldnotes/
 
-**Хаб (Django-каталог):** Blueprint `render.yaml` → [New Blueprint на Render](https://dashboard.render.com/blueprints/new) → подключить этот репозиторий. После деплоя URL вида `https://mechanics-library.onrender.com`.
+Динамический Django (лайки/аккаунты/API) локально или через Blueprint `render.yaml` → [New Blueprint на Render](https://dashboard.render.com/blueprints/new).
 
 Переменные:
 
