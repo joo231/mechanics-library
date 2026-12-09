@@ -1,29 +1,32 @@
 ﻿<!DOCTYPE html>
-<html lang=\"ru\">
+<html lang="ru">
 <head>
-<meta charset=\"utf-8\">
-<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">
-<title>Mechanics Library Network</title>
-<meta name=\"description\" content=\"Сеть сайтов о игровых механиках: библиотека, дайджест, журнал, полевые заметки.\">
-<link rel=\"canonical\" href=\"https://joo231.github.io/mechanics-library/\">
-<style>
-body{margin:0;font:18px/1.5 Georgia,serif;background:#f2efe8;color:#1b1a17}
-.wrap{max-width:720px;margin:0 auto;padding:3rem 1.2rem}
-h1{font-size:2.4rem;letter-spacing:-.03em;margin:0 0 .6rem}
-p{color:#5c564c}
-a{color:#0f5c4c}
-.card{display:block;padding:1rem 0;border-top:1px solid #d9d2c6;text-decoration:none;color:inherit}
-.card strong{display:block;font-size:1.2rem;margin-bottom:.25rem}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanics Library Network</title>
+  <meta name="description" content="Сеть сайтов о игровых механиках: библиотека, дайджест, журнал, полевые заметки.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://joo231.github.io/mechanics-library/">
+  <style>
+    :root { --ink:#1b1a17; --muted:#5c564c; --paper:#f2efe8; --line:#d9d2c6; --accent:#0f5c4c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:18px/1.5 Georgia, "Times New Roman", serif; background:radial-gradient(900px 420px at 10% -10%, #e4ddd0, transparent 55%), var(--paper); color:var(--ink); min-height:100vh; }
+    .wrap { max-width:720px; margin:0 auto; padding:3rem 1.2rem 4rem; }
+    h1 { font-size:clamp(2rem,4vw,2.6rem); letter-spacing:-.03em; margin:0 0 .6rem; line-height:1.1; }
+    .lede { color:var(--muted); margin:0 0 1.6rem; max-width:36rem; }
+    .card { display:block; padding:1rem 0; border-top:1px solid var(--line); text-decoration:none; color:inherit; }
+    .card strong { display:block; font-size:1.2rem; margin-bottom:.25rem; color:var(--accent); }
+    .card span { color:var(--muted); font-size:1rem; }
+  </style>
 </head>
 <body>
-<main class=\"wrap\">
-<h1>Mechanics Library Network</h1>
-<p>Сеть тематических сайтов вокруг игровых, дизайнерских и сюжетных механик.</p>
-<a class=\"card\" href=\"digest/\"><strong>Дайджест механик</strong>Новости и короткие заметки</a>
-<a class=\"card\" href=\"journal/\"><strong>Журнал дизайна</strong>Длинные эссе</a>
-<a class=\"card\" href=\"fieldnotes/\"><strong>Полевые заметки</strong>Студийные упражнения</a>
-<a class=\"card\" href=\"https://github.com/joo231/mechanics-library\"><strong>Исходники хаба</strong>Django-библиотека на GitHub — деплой через Render Blueprint</a>
-</main>
+  <main class="wrap">
+    <h1>Mechanics Library Network</h1>
+    <p class="lede">Сеть тематических сайтов вокруг игровых, дизайнерских и сюжетных механик. Сайты ссылаются друг на друга и на каталог карточек.</p>
+    <a class="card" href="digest/"><strong>Дайджест механик</strong><span>Новости и короткие заметки</span></a>
+    <a class="card" href="journal/"><strong>Журнал дизайна</strong><span>Длинные эссе без учебникового тумана</span></a>
+    <a class="card" href="fieldnotes/"><strong>Полевые заметки</strong><span>Студийные упражнения на одну сессию</span></a>
+    <a class="card" href="https://github.com/joo231/mechanics-library"><strong>Хабиб-библиотека (исходники)</strong><span>Django-каталог на GitHub — публичный деплой через Render Blueprint</span></a>
+  </main>
 </body>
 </html>
