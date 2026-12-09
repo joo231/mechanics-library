@@ -46,6 +46,42 @@
       "local_url": "http://127.0.0.1:8000/network/fieldnotes/",
       "prod_url": "https://mechanics-fieldnotes.onrender.com/",
       "pages_url": "https://joo231.github.io/mechanics-library/fieldnotes/"
+    },
+    {
+      "id": "glossary",
+      "name_en": "Mechanics Glossary",
+      "name_ru": "Словарь механик",
+      "kind": "glossary",
+      "tagline_en": "Plain-language entries that point back to the catalog cards.",
+      "tagline_ru": "Простые статьи-определения со ссылками на карточки каталога.",
+      "path": "/network/glossary/",
+      "local_url": "http://127.0.0.1:8000/network/glossary/",
+      "prod_url": "https://mechanics-glossary.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/glossary/"
+    },
+    {
+      "id": "cases",
+      "name_en": "Play Cases",
+      "name_ru": "Игровые кейсы",
+      "kind": "cases",
+      "tagline_en": "One game, one scene, one mechanic under the microscope.",
+      "tagline_ru": "Одна игра, одна сцена, одна механика под лупой.",
+      "path": "/network/cases/",
+      "local_url": "http://127.0.0.1:8000/network/cases/",
+      "prod_url": "https://mechanics-cases.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/cases/"
+    },
+    {
+      "id": "workshop",
+      "name_en": "Design Workshop",
+      "name_ru": "Мастерская",
+      "kind": "workshop",
+      "tagline_en": "Checklists and critique templates for playtests.",
+      "tagline_ru": "Чеклисты и шаблоны разбора для плейтестов.",
+      "path": "/network/workshop/",
+      "local_url": "http://127.0.0.1:8000/network/workshop/",
+      "prod_url": "https://mechanics-workshop.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/workshop/"
     }
   ]
 }

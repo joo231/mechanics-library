@@ -17,7 +17,7 @@ CONTENT_TYPES = {
 
 
 def network_site(request, site: str, path: str = "index.html"):
-    allowed = {"digest", "journal", "fieldnotes"}
+    allowed = {"digest", "journal", "fieldnotes", "glossary", "cases", "workshop"}
     if site not in allowed:
         raise Http404()
     if not path or path.endswith("/"):

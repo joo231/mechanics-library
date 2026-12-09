@@ -3,4 +3,6 @@
 <url><loc>http://127.0.0.1:8000/network/journal/</loc><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/network/journal/teaching-risk-in-one-room.html</loc><changefreq>monthly</changefreq></url>
 <url><loc>http://127.0.0.1:8000/network/journal/when-cliches-are-useful.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/journal/feedback-is-a-conversation.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/journal/space-that-teaches.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

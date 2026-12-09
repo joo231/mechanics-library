@@ -4,28 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Режимы, которые игрок читает без туториала — Дайджест механик</title>
-  <meta name="description" content="Как короткая цепочка покой → бой → поиск снимает магию «чёрного ящика» у вражеского ИИ.">
+  <meta name="description" content="Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="https://joo231.github.io/mechanics-library/digest/">
-  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://joo231.github.io/mechanics-library/digest/modes-players-can-read.html">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="Режимы, которые игрок читает без туториала — Дайджест механик">
-  <meta property="og:description" content="Как короткая цепочка покой → бой → поиск снимает магию «чёрного ящика» у вражеского ИИ.">
-  <meta property="og:url" content="https://joo231.github.io/mechanics-library/digest/">
+  <meta property="og:description" content="Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.">
+  <meta property="og:url" content="https://joo231.github.io/mechanics-library/digest/modes-players-can-read.html">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Дайджест механик",
-    "url": "https://joo231.github.io/mechanics-library/digest/",
-    "description": "Как короткая цепочка покой → бой → поиск снимает магию «чёрного ящика» у вражеского ИИ.",
-    "inLanguage": ["ru", "en"],
+    "@type": "WebPage",
+    "name": "Режимы, которые игрок читает без туториала — Дайджест механик",
+    "url": "https://joo231.github.io/mechanics-library/digest/modes-players-can-read.html",
+    "description": "Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.",
+    "inLanguage": "ru",
     "isPartOf": {
       "@type": "WebSite",
-      "name": "Mechanics Library Network",
-      "url": "https://joo231.github.io/mechanics-library/library/"
+      "name": "Дайджест механик",
+      "url": "https://joo231.github.io/mechanics-library/digest/"
     }
   }
   </script>
@@ -33,7 +33,7 @@
 <body data-accent="teal">
   <header class="top">
     <a class="brand" href="index.html">Дайджест механик</a>
-    <nav class="net-nav" aria-label="Сеть сайтов"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> · <a href="https://joo231.github.io/mechanics-library/digest/" class="is-current">Дайджест механик</a> · <a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> · <a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a></nav>
+    <nav class="net-nav" aria-label="Сеть сайтов"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> · <a href="https://joo231.github.io/mechanics-library/digest/" class="is-current">Дайджест механик</a> · <a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> · <a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a> · <a href="https://joo231.github.io/mechanics-library/glossary/">Словарь механик</a> · <a href="https://joo231.github.io/mechanics-library/cases/">Игровые кейсы</a> · <a href="https://joo231.github.io/mechanics-library/workshop/">Мастерская</a></nav>
   </header>
   <main class="wrap">
 
@@ -42,11 +42,13 @@
     <h1>Режимы, которые игрок читает без туториала</h1>
     <p class="meta">2026-12-10</p>
     
-<p class="lede">Игрок не обязан знать слово «конечный автомат». Ему достаточно увидеть, что охранник спокойно патрулирует, потом ищет, потом дерётся.</p>
-<p>В карточке <a href="https://joo231.github.io/mechanics-library/library/m/state-machines/">Режимы поведения ИИ</a> это разложено на сцену: маршрут, потеря цели, возврат. Если тестер не может назвать режим вслух — намёков мало, а не «ИИ глупый».</p>
-<p>Для дайджеста важна одна практика: каждые несколько секунд спрашивайте «что враг делает сейчас?». Ответ должен быть коротким глаголом, не абзацем.</p>
+<p class="lede">Игрок не обязан знать слово «конечный автомат». Ему достаточно увидеть: охранник спокойно патрулирует, потом ищет, потом дерётся.</p>
+<p>В карточке <a href="https://joo231.github.io/mechanics-library/library/m/state-machines.html">Режимы поведения ИИ</a> это разложено на сцену: маршрут, потеря цели, возврат. Если тестер не может назвать режим вслух — намёков мало, а не «ИИ глупый».</p>
+<p>Практика на 10 минут: каждые 4–5 секунд спрашивайте «что враг делает сейчас?». Ответ — короткий глагол. Если ответ превращается в абзац, режим размыт.</p>
+<p>Частая ошибка — смешать поиск и бой в один «агрессивный» режим. Тогда игрок не понимает, можно ли ещё спрятаться или уже поздно. Разведите намёки: поза, скорость шага, голос.</p>
+<p>Связка с <a href="https://joo231.github.io/mechanics-library/fieldnotes/five-minute-mode-audit.html">аудитом режимов</a> в полевых заметках: сначала глаголы, потом намёки, потом поломка сцены.</p>
 
-    <p>Читать дальше в <a href="https://joo231.github.io/mechanics-library/journal/">журнале</a> или открыть карточки в <a href="https://joo231.github.io/mechanics-library/library/">библиотеке</a>.</p>
+    <p>Дальше: <a href="https://joo231.github.io/mechanics-library/journal/">журнал</a>, <a href="https://joo231.github.io/mechanics-library/cases/">кейсы</a> или <a href="https://joo231.github.io/mechanics-library/library/">библиотека</a>.</p>
   </article>
 
   </main>

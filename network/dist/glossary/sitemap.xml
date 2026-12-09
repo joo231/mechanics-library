@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>http://127.0.0.1:8000/network/glossary/</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/glossary/core-loop.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/glossary/telegraphing.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/glossary/state-machine.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/glossary/juiciness.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>http://127.0.0.1:8000/network/glossary/fog-of-war.html</loc><changefreq>monthly</changefreq></url>
+</urlset>

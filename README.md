@@ -69,6 +69,9 @@ python manage.py runserver
 - дайджест: https://joo231.github.io/mechanics-library/digest/
 - журнал: https://joo231.github.io/mechanics-library/journal/
 - полевые заметки: https://joo231.github.io/mechanics-library/fieldnotes/
+- словарь: https://joo231.github.io/mechanics-library/glossary/
+- кейсы: https://joo231.github.io/mechanics-library/cases/
+- мастерская: https://joo231.github.io/mechanics-library/workshop/
 
 Динамический Django (лайки/аккаунты/API) локально или через Blueprint `render.yaml` → [New Blueprint на Render](https://dashboard.render.com/blueprints/new).
 

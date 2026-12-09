@@ -29,6 +29,9 @@ NET = {
     "digest": f"{BASE}/digest/",
     "journal": f"{BASE}/journal/",
     "fieldnotes": f"{BASE}/fieldnotes/",
+    "glossary": f"{BASE}/glossary/",
+    "cases": f"{BASE}/cases/",
+    "workshop": f"{BASE}/workshop/",
     "library": f"{LIB}/",
 }
 
@@ -77,7 +80,10 @@ def shell(title: str, description: str, canonical: str, body: str, active: str =
         ("library", "Библиотека"),
         ("digest", "Дайджест"),
         ("journal", "Журнал"),
-        ("fieldnotes", "Полевые заметки"),
+        ("fieldnotes", "Полевые"),
+        ("glossary", "Словарь"),
+        ("cases", "Кейсы"),
+        ("workshop", "Мастерская"),
     ]:
         cls = ' class="is-on"' if key == active else ""
         nav.append(f'<a href="{NET[key]}"{cls}>{label}</a>')
