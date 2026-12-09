@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>http://127.0.0.1:8000/network/journal/</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/journal/teaching-risk-in-one-room.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/journal/when-cliches-are-useful.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/journal/</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/journal/teaching-risk-in-one-room.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/journal/when-cliches-are-useful.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

@@ -11,9 +11,11 @@ MAP = json.loads((ROOT / "network" / "site_map.json").read_text(encoding="utf-8"
 OUT = ROOT / "network" / "dist"
 TODAY = date.today().isoformat()
 
-# Absolute URLs for cross-linking. Local Django serves all under one host;
-# prod Render services get separate hostnames from site_map.json.
-MODE = "local"  # flipped to "prod" in deploy docs / env
+# Absolute URLs for cross-linking.
+# MODE: local | pages | prod
+import os
+
+MODE = os.environ.get("NETWORK_URL_MODE", "local")
 
 
 def url_for(site_id: str) -> str:
@@ -21,7 +23,8 @@ def url_for(site_id: str) -> str:
         node = MAP["hub"]
     else:
         node = next(s for s in MAP["sites"] if s["id"] == site_id)
-    return node["local_url"] if MODE == "local" else node["prod_url"]
+    key = {"local": "local_url", "pages": "pages_url", "prod": "prod_url"}.get(MODE, "local_url")
+    return node.get(key) or node["local_url"]
 
 
 def network_nav(current: str) -> str:

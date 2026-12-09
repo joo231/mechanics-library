@@ -7,7 +7,8 @@
     "tagline_ru": "Цитируемые карточки игровых, дизайнерских и сюжетных правил.",
     "path": "/",
     "local_url": "http://127.0.0.1:8000/",
-    "prod_url": "https://mechanics-library.onrender.com/"
+    "prod_url": "https://mechanics-library.onrender.com/",
+    "pages_url": "https://github.com/joo231/mechanics-library"
   },
   "sites": [
     {
@@ -19,7 +20,8 @@
       "tagline_ru": "Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.",
       "path": "/network/digest/",
       "local_url": "http://127.0.0.1:8000/network/digest/",
-      "prod_url": "https://mechanics-digest.onrender.com/"
+      "prod_url": "https://mechanics-digest.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/digest/"
     },
     {
       "id": "journal",
@@ -30,7 +32,8 @@
       "tagline_ru": "Длинные эссе: одна механика без учебникового тумана.",
       "path": "/network/journal/",
       "local_url": "http://127.0.0.1:8000/network/journal/",
-      "prod_url": "https://mechanics-journal.onrender.com/"
+      "prod_url": "https://mechanics-journal.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/journal/"
     },
     {
       "id": "fieldnotes",
@@ -41,7 +44,8 @@
       "tagline_ru": "Короткие студийные упражнения, которые можно прогнать в greybox до обеда.",
       "path": "/network/fieldnotes/",
       "local_url": "http://127.0.0.1:8000/network/fieldnotes/",
-      "prod_url": "https://mechanics-fieldnotes.onrender.com/"
+      "prod_url": "https://mechanics-fieldnotes.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/fieldnotes/"
     }
   ]
 }

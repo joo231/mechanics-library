@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>http://127.0.0.1:8000/network/digest/</loc><changefreq>weekly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/digest/modes-players-can-read.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/digest/soft-affinity-without-romance-meters.html</loc><changefreq>weekly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/digest/loop-that-survives-a-battle-pass.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/digest/</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/digest/modes-players-can-read.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/digest/soft-affinity-without-romance-meters.html</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/digest/loop-that-survives-a-battle-pass.html</loc><changefreq>weekly</changefreq></url>
 </urlset>
