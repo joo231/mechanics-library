@@ -1,9 +1,40 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
+from mechanics.data.handwritten_copy import HANDWRITTEN
 from mechanics.data.seed_content import CATEGORIES
 from mechanics.data.unique_catalog import CATEGORIES_TEXTURE, UNIQUE_MECHANICS
 from mechanics.models import Category, Mechanic, Tag
+
+
+def _apply_handwritten(raw: dict) -> dict:
+    """Overlay manually written RU copy; mirror to EN fields for bilingual seed."""
+    patch = HANDWRITTEN.get(raw.get("slug") or "")
+    if not patch:
+        return raw
+    field_map = (
+        "one_liner",
+        "definition",
+        "how_it_works",
+        "player_feeling",
+        "when_to_use",
+        "deep_dive",
+        "examples",
+        "design_notes",
+        "anti_patterns",
+        "cliches",
+        "exercises",
+        "case_study",
+        "further_reading",
+    )
+    for key in field_map:
+        if key not in patch:
+            continue
+        val = patch[key]
+        raw[f"{key}_ru"] = val
+        raw[key] = val
+        raw.setdefault(f"{key}_en", val)
+    return raw
 
 
 TRANSLATED_CATEGORY = ("name", "summary")
@@ -160,8 +191,10 @@ class Command(BaseCommand):
             )
             cats[raw["slug"]] = obj
 
-        # Curated unique cards only — no Soft×Stem×Lens template spam.
-        all_mechanics = [dict(m) for m in UNIQUE_MECHANICS]
+        # Catalog + handwritten overlays (manual copy, never template-generated).
+        all_mechanics = [_apply_handwritten(dict(m)) for m in UNIQUE_MECHANICS]
+        hw_n = sum(1 for m in all_mechanics if m.get("slug") in HANDWRITTEN)
+        self.stdout.write(f"handwritten overlays: {hw_n}")
 
         created_mechanics = {}
         pending_related = []
