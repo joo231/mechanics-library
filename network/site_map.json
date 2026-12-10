@@ -82,6 +82,18 @@
       "local_url": "http://127.0.0.1:8000/network/workshop/",
       "prod_url": "https://mechanics-workshop.onrender.com/",
       "pages_url": "https://joo231.github.io/mechanics-library/workshop/"
+    },
+    {
+      "id": "mythos",
+      "name_en": "Mythos Bestiary",
+      "name_ru": "Глоссарий мифов",
+      "kind": "glossary",
+      "tagline_en": "Creatures by culture — Slavic, Japanese, Greek and more.",
+      "tagline_ru": "Существа по культурам: славянские, японские, греческие и другие.",
+      "path": "/network/mythos/",
+      "local_url": "http://127.0.0.1:8000/network/mythos/",
+      "prod_url": "https://mechanics-mythos.onrender.com/",
+      "pages_url": "https://joo231.github.io/mechanics-library/mythos/"
     }
   ]
 }
