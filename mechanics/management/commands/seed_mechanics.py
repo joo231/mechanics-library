@@ -1,8 +1,8 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from mechanics.data.catalog_generated import CATEGORIES_TEXTURE, GENERATED_MECHANICS
-from mechanics.data.seed_content import CATEGORIES, MECHANICS
+from mechanics.data.seed_content import CATEGORIES
+from mechanics.data.unique_catalog import CATEGORIES_TEXTURE, UNIQUE_MECHANICS
 from mechanics.models import Category, Mechanic, Tag
 
 
@@ -160,12 +160,8 @@ class Command(BaseCommand):
             )
             cats[raw["slug"]] = obj
 
-        all_mechanics = [_enrich_handwritten(dict(m)) for m in MECHANICS]
-        # Generated catalog overrides same slugs with clearer copy where present.
-        by_slug = {m["slug"]: m for m in all_mechanics}
-        for raw in GENERATED_MECHANICS:
-            by_slug[raw["slug"]] = raw
-        all_mechanics = list(by_slug.values())
+        # Curated unique cards only — no Soft×Stem×Lens template spam.
+        all_mechanics = [dict(m) for m in UNIQUE_MECHANICS]
 
         created_mechanics = {}
         pending_related = []
@@ -220,9 +216,9 @@ class Command(BaseCommand):
             stale.delete()
             self.stdout.write(f"removed stale mechanics: {stale_n}")
 
-        sample = Mechanic.objects.filter(slug="state-machines").first()
+        sample = Mechanic.objects.filter(slug="igrovoy-tsikl").first()
         if sample:
-            self.stdout.write(f"sample state-machines: {sample.definition[:120]}...")
+            self.stdout.write(f"sample igrovoy-tsikl: {sample.title} — {sample.one_liner[:80]}...")
 
         self.stdout.write(
             self.style.SUCCESS(

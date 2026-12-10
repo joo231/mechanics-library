@@ -12,6 +12,7 @@
 <meta property="og:description" content="Поиск по каталогу механик.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/search.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
+<script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
 </head>
 <body>
 <header class="top">
@@ -36,7 +37,10 @@ fetch(base + '/search-index.json').then(r => r.json()).then(data => {
   function render() {
     const q = (input.value || '').trim().toLowerCase();
     const hits = !q ? data.slice(0, 48) : data.filter(x => (x.title + ' ' + x.one_liner + ' ' + x.category).toLowerCase().includes(q)).slice(0, 72);
-    box.innerHTML = hits.map(m => `<a class="card" href="${base}/m/${m.slug}.html"><div class="kicker">${m.category}</div><h3>${m.title}</h3><p>${m.one_liner}</p></a>`).join('') || '<p>Ничего не найдено.</p>';
+    box.innerHTML = hits.map(m => `<article class="card"><a href="${base}/m/${m.slug}.html"><div class="kicker">${m.category}</div><h3>${m.title}</h3><p>${m.one_liner}</p></a><button type="button" class="btn tiny" data-compare data-title="${m.title}" data-url="${base}/m/${m.slug}.html">Сравнить</button></article>`).join('') || '<p>Ничего не найдено.</p>';
+    document.querySelectorAll('[data-compare]').forEach(btn=>{
+      btn.onclick=e=>{e.preventDefault();e.stopPropagation();const item={title:btn.dataset.title,url:btn.dataset.url};const KEY='ml-compare';let list=[];try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{}list=list.filter(x=>x.url!==item.url);list.push(item);localStorage.setItem(KEY,JSON.stringify(list.slice(0,2)));location.reload();};
+    });
   }
   input.addEventListener('input', render);
   render();

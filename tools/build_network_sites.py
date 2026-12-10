@@ -65,6 +65,7 @@ def shell(site_id: str, title: str, description: str, body: str, accent: str, ca
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
   <script type="application/ld+json">
   {{
     "@context": "https://schema.org",
@@ -102,6 +103,83 @@ def shell(site_id: str, title: str, description: str, body: str, accent: str, ca
 """
 
 
+NETWORK_JS = r"""
+(function () {
+  function initSliders() {
+    document.querySelectorAll("[data-slider]").forEach((root) => {
+      const track = root.querySelector("[data-track]");
+      const prev = root.querySelector("[data-prev]");
+      const next = root.querySelector("[data-next]");
+      if (!track) return;
+      const step = () => Math.min(track.clientWidth * 0.85, 340);
+      if (prev) prev.onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
+      if (next) next.onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
+    });
+  }
+  function initTensionLab() {
+    const root = document.getElementById("tension-lab");
+    if (!root) return;
+    const risk = root.querySelector("#risk");
+    const reward = root.querySelector("#reward");
+    const out = root.querySelector("[data-out]");
+    const paint = () => {
+      const r = Number(risk.value);
+      const w = Number(reward.value);
+      const ratio = (w / Math.max(r, 1)).toFixed(2);
+      let verdict = "Скучная витрина: награда слишком дешёвая.";
+      if (r >= 6 && w >= 6 && Math.abs(r - w) <= 2) verdict = "Читаемый риск: цена и приз спорят на равных.";
+      else if (r > w + 2) verdict = "Страх без приза: игрок уйдёт в безопасный маршрут.";
+      else if (w > r + 2) verdict = "Витрина: приз есть, решения нет.";
+      out.textContent = "Отношение награда/риск = " + ratio + ". " + verdict;
+    };
+    risk.addEventListener("input", paint);
+    reward.addEventListener("input", paint);
+    paint();
+  }
+  function initSignalBeat() {
+    const root = document.getElementById("signal-beat");
+    if (!root) return;
+    const lag = root.querySelector("#beat-lag");
+    const label = root.querySelector("#beat-lag-out");
+    const warn = root.querySelector("[data-warn]");
+    const hit = root.querySelector("[data-hit]");
+    const log = root.querySelector("[data-log]");
+    let armed = false;
+    let at = 0;
+    const sync = () => { label.textContent = lag.value + " мс"; };
+    lag.addEventListener("input", sync); sync();
+    warn.onclick = () => { armed = true; at = performance.now(); log.textContent = "Намёк дан."; };
+    hit.onclick = () => {
+      if (!armed) { log.textContent = "Сначала намёк."; return; }
+      const d = Math.round(performance.now() - at);
+      armed = false;
+      log.textContent = d < Number(lag.value)
+        ? ("Удар через " + d + " мс — рано, игрок не успел.")
+        : ("Удар через " + d + " мс — окно честное.");
+    };
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    initSliders();
+    initTensionLab();
+    initSignalBeat();
+  });
+})();
+"""
+
+
+SHARED_WIDGET_CSS = """
+.rail{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:center;margin:1rem 0 1.6rem}
+.rail-track{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .7rem;scrollbar-width:thin}
+.rail-card{flex:0 0 min(260px,78vw);scroll-snap-align:start;background:var(--card,#fff);border:1px solid var(--line,#c9d3de);border-radius:10px;padding:.9rem 1rem;text-decoration:none;color:inherit}
+.rail-card h3{margin:.2rem 0 .4rem;font-size:1.05rem}.rail-card p{margin:0;color:var(--muted,#5b6b7c);font-size:.92rem}
+.lab{margin:1.2rem 0 1.8rem;padding:1rem 1.1rem;border:1px solid var(--line,#c9d3de);border-radius:12px;background:rgba(255,255,255,.55)}
+.lab label{display:block;margin:.45rem 0;color:var(--muted,#5b6b7c)}.lab input[type=range]{width:min(280px,80%);vertical-align:middle}
+.lab .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.lab button{font:inherit;border:1px solid var(--line,#c9d3de);background:#fff;border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.lab .out{margin:.7rem 0 0;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+"""
+
+
 def write_seo(folder: Path, base: str) -> None:
     (folder / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n",
@@ -111,6 +189,54 @@ def write_seo(folder: Path, base: str) -> None:
         "/* TEAM */\nCraft: game-design writing\nSite: Mechanics Library Network\n",
         encoding="utf-8",
     )
+    (folder / "site.js").write_text(NETWORK_JS, encoding="utf-8")
+
+
+def with_widgets(css: str) -> str:
+    return css + "\n" + SHARED_WIDGET_CSS
+
+
+def slider_rail(title: str, cards: list[tuple[str, str, str]]) -> str:
+    items = "".join(
+        f'<a class="rail-card" href="{href}"><h3>{h}</h3><p>{p}</p></a>' for href, h, p in cards
+    )
+    return f"""
+  <section class="lab" data-slider>
+    <h2>{title}</h2>
+    <div class="rail">
+      <button type="button" data-prev aria-label="Назад">←</button>
+      <div class="rail-track" data-track>{items}</div>
+      <button type="button" data-next aria-label="Вперёд">→</button>
+    </div>
+  </section>
+"""
+
+
+def tension_lab() -> str:
+    return """
+  <section class="lab" id="tension-lab">
+    <h2>Лаборатория риска</h2>
+    <p>Потяните ползунки: когда цена и приз спорят, решение живое.</p>
+    <label>Риск <input type="range" id="risk" min="1" max="10" value="6"> </label>
+    <label>Награда <input type="range" id="reward" min="1" max="10" value="7"> </label>
+    <p class="out" data-out></p>
+  </section>
+"""
+
+
+def signal_beat() -> str:
+    return """
+  <section class="lab" id="signal-beat">
+    <h2>Ритм намёка</h2>
+    <p>Сначала намёк, потом удар. Так проверяют telegraphing на чужом сайте сети.</p>
+    <label>Окно <input type="range" id="beat-lag" min="200" max="1200" step="50" value="450"> <span id="beat-lag-out"></span></label>
+    <div class="actions">
+      <button type="button" data-warn>Намёк</button>
+      <button type="button" data-hit>Удар</button>
+    </div>
+    <p class="out" data-log>Ждём намёк…</p>
+  </section>
+"""
 
 
 def write_sitemap(folder: Path, urls: list[str], freq: str = "weekly") -> None:
@@ -250,7 +376,7 @@ def cross_links(exclude: str) -> str:
 def build_digest() -> None:
     folder = OUT / "digest"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(DIGEST_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(DIGEST_CSS), encoding="utf-8")
     lib = url_for("library")
     articles = [
         {
@@ -259,7 +385,7 @@ def build_digest() -> None:
             "desc": "Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.",
             "body": f"""
 <p class="lede">Игрок не обязан знать слово «конечный автомат». Ему достаточно увидеть: охранник спокойно патрулирует, потом ищет, потом дерётся.</p>
-<p>В карточке <a href="{lib_card('state-machines')}">Режимы поведения ИИ</a> это разложено на сцену: маршрут, потеря цели, возврат. Если тестер не может назвать режим вслух — намёков мало, а не «ИИ глупый».</p>
+<p>В карточке <a href="{lib_card('rezhimy-vraga')}">Режимы врага</a> это разложено на сцену: маршрут, потеря цели, возврат. Если тестер не может назвать режим вслух — намёков мало, а не «ИИ глупый».</p>
 <p>Практика на 10 минут: каждые 4–5 секунд спрашивайте «что враг делает сейчас?». Ответ — короткий глагол. Если ответ превращается в абзац, режим размыт.</p>
 <p>Частая ошибка — смешать поиск и бой в один «агрессивный» режим. Тогда игрок не понимает, можно ли ещё спрятаться или уже поздно. Разведите намёки: поза, скорость шага, голос.</p>
 <p>Связка с <a href="{url_for('fieldnotes')}five-minute-mode-audit.html">аудитом режимов</a> в полевых заметках: сначала глаголы, потом намёки, потом поломка сцены.</p>
@@ -267,11 +393,11 @@ def build_digest() -> None:
         },
         {
             "slug": "soft-affinity-without-romance-meters",
-            "title": "Мягкая привязанность без романтических шкал",
+            "title": "Привязанность без романтических шкал",
             "desc": "Когда шкала отношений торчит поверх мира, фантазия умирает первой.",
             "body": f"""
 <p class="lede">Шкала «любит / не любит» удобна в прототипе. В релизе она часто врёт: цифра есть, а история отношений — нет.</p>
-<p>Смотрите <a href="{lib_card('soft-affinity-meter')}">Привязанность: мягкая шкала</a>. Игроку нужны жест, реплика, доступ в комнату — не процент на экране.</p>
+<p>Смотрите <a href="{lib_card('golos-okruzheniya')}">Голос окружения</a> и <a href="{lib_card('fraktsionnyy-ves')}">Фракционный вес</a>. Игроку нужны жест, реплика, доступ в комнату — не процент на экране.</p>
 <p>Тест на 60 секунд: уберите UI. Осталась ли история читаемой через сцену? Если нет, чините пространство и поведение NPC, а не ползунок.</p>
 <p>Хороший сигнал привязанности почти всегда локальный: кто первым окликает, кто уступает дорогу, кто помнит прошлый выбор. Глобальный процент эти вещи только дублирует.</p>
 """,
@@ -279,10 +405,10 @@ def build_digest() -> None:
         {
             "slug": "loop-that-survives-a-battle-pass",
             "title": "Петля, которая выживает под боевым пропуском",
-            "desc": "Если 40 секунд геймплея пустые, сезонный контент только маскирует дыру.",
+            "desc": "Если короткий повтор пустой, сезонный контент только маскирует дыру.",
             "body": f"""
 <p class="lede">Сезонная обёртка не чинит скуку в коротком повторе. Она продаёт эту скуку дороже.</p>
-<p>Начните с <a href="{lib_card('core-loop')}">Core Loop</a>: глагол, ответ системы за секунду, маленький рост. Сыграйте 90 секунд без мета-меню. Если скука раньше третьей минуты — чините глагол.</p>
+<p>Начните с <a href="{lib_card('igrovoy-tsikl')}">Игровой цикл</a>: глагол, ответ системы, маленький рост. Сыграйте полторы минуты без мета-меню. Если скука раньше третьей минуты — чините глагол.</p>
 <p>Боевой пропуск имеет право жить поверх петли. Он не имеет права быть самой петлёй. Иначе после сезона остаётся пустая комната.</p>
 <p>Практический ход из <a href="{url_for('fieldnotes')}sticker-loop.html">петли на стикерах</a>: три стикера, без UI, потом уже награды сезона.</p>
 """,
@@ -293,8 +419,8 @@ def build_digest() -> None:
             "desc": "Если удар «внезапный», чаще виноват не баланс, а молчаливый сигнал.",
             "body": f"""
 <p class="lede">Игрок злится не на сложность. Он злится на тишину перед ударом.</p>
-<p>Карточка <a href="{lib_card('telegraphing')}">Telegraphing</a> простая по смыслу: мир должен сказать «сейчас будет больно» раньше, чем снимет здоровье. Свет, поза, звук, пауза — что угодно, лишь бы читалось.</p>
-<p>Проверка: запишите 20 секунд боя без HUD. Попросите коллегу хлопнуть в ладоши за полсекунды до удара. Если хлопки опаздывают — намёк поздний.</p>
+<p>Карточка <a href="{lib_card('telegraf-udara')}">Телеграф удара</a> простая по смыслу: мир должен сказать «сейчас будет больно» раньше, чем снимет здоровье. Свет, поза, звук, пауза — что угодно, лишь бы читалось.</p>
+<p>Проверка: запишите короткий бой без HUD. Попросите коллегу хлопнуть до удара. Если хлопки опаздывают — намёк поздний.</p>
 <p>Дальше сравните с <a href="{url_for('cases')}celeste-dash-readability.html">кейсом про читаемость рывка</a>: там сигнал сидит в анимации, а не в тултипе.</p>
 """,
         },
@@ -304,19 +430,25 @@ def build_digest() -> None:
             "desc": "Скрытая карта работает, только если неизвестность честная и интересная.",
             "body": f"""
 <p class="lede">Туман ради «атмосферы» быстро надоедает. Туман ради решения — держит.</p>
-<p>Неизвестность должна отвечать на вопрос: что я рискую узнать? Если за чёрным пятном нет выбора, это просто затемнение экрана.</p>
-<p>Сверьте с поиском по <a href="{lib_search('fog')}">fog</a> в библиотеке и с упражнениями на сигнал в <a href="{url_for('workshop')}">мастерской</a>.</p>
+<p>Неизвестность должна отвечать на вопрос: что я рискую узнать? Если за тёмным краем нет выбора, это просто затемнение экрана.</p>
+<p>Сверьте с карточкой <a href="{lib_card('tuman-voyny')}">Туман войны</a> и упражнениями на сигнал в <a href="{url_for('workshop')}">мастерской</a>.</p>
 <p>Правило на прототип: один новый кусок карты = одно новое решение. Не «красивый край», а развилка.</p>
 """,
         },
     ]
     lead, side = articles[0], articles[1:]
+    rail = slider_rail(
+        "Лента заметок",
+        [(f"{a['slug']}.html", a["title"], a["desc"]) for a in articles],
+    )
     body = f"""
   <section class="hero">
     <p class="kicker">Новости и заметки</p>
     <h1>{SITE_BY_ID['digest']['name_ru']}</h1>
     <p>{SITE_BY_ID['digest']['tagline_ru']}</p>
   </section>
+  {rail}
+  {signal_beat()}
   <div class="grid">
     <article class="story">
       <div class="meta">{TODAY} · главная заметка</div>
@@ -357,7 +489,7 @@ def build_digest() -> None:
 def build_journal() -> None:
     folder = OUT / "journal"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(JOURNAL_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(JOURNAL_CSS), encoding="utf-8")
     essays = [
         {
             "slug": "teaching-risk-in-one-room",
@@ -411,6 +543,8 @@ def build_journal() -> None:
     <h1>{SITE_BY_ID['journal']['name_ru']}</h1>
     <p>{SITE_BY_ID['journal']['tagline_ru']}</p>
   </section>
+  {slider_rail("Карусель эссе", [(f"{e['slug']}.html", e["title"], e["desc"]) for e in essays])}
+  {tension_lab()}
   {''.join(f'<article class="essay"><div class="meta">{TODAY} · эссе</div><h2><a href="{e["slug"]}.html">{e["title"]}</a></h2><p>{e["desc"]}</p></article>' for e in essays)}
   <section class="related"><h2>Рядом в сети</h2>{cross_links('journal')}</section>
 """
@@ -441,7 +575,7 @@ def build_journal() -> None:
 def build_fieldnotes() -> None:
     folder = OUT / "fieldnotes"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(FIELD_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(FIELD_CSS), encoding="utf-8")
     drills = [
         {
             "slug": "five-minute-mode-audit",
@@ -453,7 +587,7 @@ def build_fieldnotes() -> None:
                 "Назовите 3 режима одним глаголом каждый.",
                 "Для каждого режима — один видимый намёк (поза, звук, свет).",
                 "Сломайте сцену (стан, отвлечение). Куда ИИ возвращается?",
-                f"Сверьте с карточкой <a href=\"{lib_card('state-machines')}\">режимов поведения</a>.",
+                f"Сверьте с карточкой <a href=\"{lib_card('rezhimy-vraga')}\">режимов поведения</a>.",
             ],
             "outro": "Если после поломки ИИ уходит в «непонятное настроение», у вас нет режима — есть каша.",
         },
@@ -467,7 +601,7 @@ def build_fieldnotes() -> None:
                 "Стикер 2: что отвечает мир за 1 секунду.",
                 "Стикер 3: что становится чуть лучше.",
                 "Сыграйте 90 секунд. Если скука раньше — чините глагол.",
-                f"Только потом открывайте <a href=\"{lib_card('core-loop')}\">Core Loop</a> и думайте о сезоне.",
+                f"Только потом открывайте <a href=\"{lib_card('igrovoy-tsikl')}\">Core Loop</a> и думайте о сезоне.",
             ],
             "outro": "Боевой пропуск вешают после петли, не вместо неё.",
         },
@@ -516,6 +650,8 @@ def build_fieldnotes() -> None:
     <h1>{SITE_BY_ID['fieldnotes']['name_ru']}</h1>
     <p>{SITE_BY_ID['fieldnotes']['tagline_ru']}</p>
   </section>
+  {slider_rail("Упражнения", [(f"{d['slug']}.html", d["title"], d["desc"]) for d in drills])}
+  {tension_lab()}
   {''.join(cards)}
   <aside class="bridge">Рядом: {cross_links('fieldnotes')}</aside>
 """
@@ -549,7 +685,7 @@ def build_fieldnotes() -> None:
 def build_glossary() -> None:
     folder = OUT / "glossary"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(GLOSSARY_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(GLOSSARY_CSS), encoding="utf-8")
     entries = [
         {
             "slug": "core-loop",
@@ -559,7 +695,7 @@ def build_glossary() -> None:
 <p>Core loop это не весь геймплей. Это сердцебиение: что игрок делает чаще всего и зачем возвращается к тому же глаголу.</p>
 <p>Если петля пустая, мета-прогрессия только прячет дыру. Если петля живая, поверх неё можно вешать сезоны и сюжет.</p>
 <p>Практический минимум: один глагол, ответ мира за 1 секунду, маленький рост за 30–90 секунд игры.</p>
-<p>См. карточку <a href="{lib_card('core-loop')}">Core Loop</a> и упражнение <a href="{url_for('fieldnotes')}sticker-loop.html">на трёх стикерах</a>.</p>
+<p>См. карточку <a href="{lib_card('igrovoy-tsikl')}">Игровой цикл</a> и упражнение <a href="{url_for('fieldnotes')}sticker-loop.html">на трёх стикерах</a>.</p>
 """,
         },
         {
@@ -570,7 +706,7 @@ def build_glossary() -> None:
 <p>Telegraphing: мир предупреждает раньше результата. Не обязательно честно по цифрам, но честно по читаемости.</p>
 <p>Без намёка сложность ощущается как несправедливость. С намёком она ощущается как спортивный вызов.</p>
 <p>Минимум сигнала: свет, поза или звук за полсекунды до удара. Если игрок узнаёт об угрозе только по потере HP, сигнал опоздал.</p>
-<p>См. <a href="{lib_card('telegraphing')}">Telegraphing</a> и заметку <a href="{url_for('digest')}telegraph-before-damage.html">«намёк до урона»</a>.</p>
+<p>См. <a href="{lib_card('telegraf-udara')}">Телеграф удара</a> и заметку <a href="{url_for('digest')}telegraph-before-damage.html">«намёк до урона»</a>.</p>
 """,
         },
         {
@@ -581,7 +717,7 @@ def build_glossary() -> None:
 <p>Для игрока это не «автомат». Это режимы: покой, поиск, бой. В коде часто state machine, но смысл тот же.</p>
 <p>Главный тест: можно ли назвать режим одним глаголом и увидеть его без UI за 3–5 секунд наблюдения.</p>
 <p>Если после сбоя (стан, отвлечение) ИИ уходит в «непонятное настроение», режимов нет, есть каша.</p>
-<p>См. <a href="{lib_card('state-machines')}">Режимы поведения ИИ</a>.</p>
+<p>См. <a href="{lib_card('rezhimy-vraga')}">Режимы врага</a>.</p>
 """,
         },
         {
@@ -612,6 +748,7 @@ def build_glossary() -> None:
     <h1>{SITE_BY_ID['glossary']['name_ru']}</h1>
     <p>{SITE_BY_ID['glossary']['tagline_ru']}</p>
   </section>
+  {slider_rail("Термины", [(f"{e['slug']}.html", e["title"], e["desc"]) for e in entries])}
   {''.join(f'<article class="entry"><h2><a href="{e["slug"]}.html">{e["title"]}</a></h2><p>{e["desc"]}</p><p class="see"><a href="{e["slug"]}.html">Читать статью →</a></p></article>' for e in entries)}
   <section class="entry"><h2>Ещё в сети</h2>{cross_links('glossary')}</section>
 """
@@ -642,7 +779,7 @@ def build_glossary() -> None:
 def build_cases() -> None:
     folder = OUT / "cases"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(CASES_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(CASES_CSS), encoding="utf-8")
     cases = [
         {
             "slug": "celeste-dash-readability",
@@ -652,7 +789,7 @@ def build_cases() -> None:
 <p class="lede">В Celeste рывок — короткий контракт: одно резкое перемещение, понятный откат, явная цена ошибки.</p>
 <p>Сцена учит без лекции. Игрок видит заряд, слышит срыв, чувствует, когда рывка нет. Это telegraphing плюс жёсткий budget действия.</p>
 <p>Разбор на 15 минут: выключите звук и уберите частицы мысленно. Остаётся ли правило? Да — из позы и тайминга. Значит сигнал сидит в геймплее, не в косметике.</p>
-<p>Связки: <a href="{lib_card('telegraphing')}">Telegraphing</a>, поиск <a href="{lib_search('dash')}">dash/stamina</a>, упражнение на намёк до урона в дайджесте.</p>
+<p>Связки: <a href="{lib_card('telegraf-udara')}">Телеграф удара</a>, <a href="{lib_card('zapas-sil')}">Запас сил</a>, упражнение на намёк до урона в дайджесте.</p>
 """,
         },
         {
@@ -694,6 +831,8 @@ def build_cases() -> None:
     <h1>{SITE_BY_ID['cases']['name_ru']}</h1>
     <p>{SITE_BY_ID['cases']['tagline_ru']}</p>
   </section>
+  {slider_rail("Лента кейсов", [(f"{c['slug']}.html", c["title"], c["desc"]) for c in cases])}
+  {signal_beat()}
   {''.join(f'<article class="case"><div class="meta">{TODAY} · кейс</div><h2><a href="{c["slug"]}.html">{c["title"]}</a></h2><p>{c["desc"]}</p></article>' for c in cases)}
   <section class="case"><h2>Ещё в сети</h2>{cross_links('cases')}</section>
 """
@@ -724,7 +863,7 @@ def build_cases() -> None:
 def build_workshop() -> None:
     folder = OUT / "workshop"
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "site.css").write_text(WORKSHOP_CSS, encoding="utf-8")
+    (folder / "site.css").write_text(with_widgets(WORKSHOP_CSS), encoding="utf-8")
     sheets = [
         {
             "slug": "playtest-sheet",
@@ -739,7 +878,7 @@ def build_workshop() -> None:
   <li>Конец: перескажите правило его словами. Совпало с вашим?</li>
   <li>Одно изменение на завтра. Не пять.</li>
 </ol>
-<p>Связка с <a href="{url_for('fieldnotes')}one-room-risk.html">комнатой риска</a> и карточкой <a href="{lib_card('core-loop')}">Core Loop</a>.</p>
+<p>Связка с <a href="{url_for('fieldnotes')}one-room-risk.html">комнатой риска</a> и карточкой <a href="{lib_card('igrovoy-tsikl')}">Игровой цикл</a>.</p>
 """,
         },
         {
@@ -754,7 +893,7 @@ def build_workshop() -> None:
   <li>Если убрать UI, сигнал жив?</li>
   <li>После сигнала у игрока есть время на решение?</li>
 </ul>
-<p>Если три «нет» — это салют, не telegraphing. См. <a href="{lib_card('telegraphing')}">Telegraphing</a> и дайджест <a href="{url_for('digest')}telegraph-before-damage.html">про намёк до урона</a>.</p>
+<p>Если три «нет» — это салют, не telegraphing. См. <a href="{lib_card('telegraf-udara')}">Телеграф удара</a> и дайджест <a href="{url_for('digest')}telegraph-before-damage.html">про намёк до урона</a>.</p>
 """,
         },
         {
@@ -794,6 +933,9 @@ def build_workshop() -> None:
     <h1>{SITE_BY_ID['workshop']['name_ru']}</h1>
     <p>{SITE_BY_ID['workshop']['tagline_ru']}</p>
   </section>
+  {slider_rail("Листы мастерской", [(f"{s['slug']}.html", s["title"], s["desc"]) for s in sheets])}
+  {tension_lab()}
+  {signal_beat()}
   {''.join(f'<article class="sheet"><div class="meta">SHEET · {TODAY}</div><h2><a href="{s["slug"]}.html">{s["title"]}</a></h2><p>{s["desc"]}</p></article>' for s in sheets)}
   <article class="sheet"><h2>Сеть</h2>{cross_links('workshop')}</article>
 """

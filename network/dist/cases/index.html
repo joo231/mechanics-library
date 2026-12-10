@@ -6,26 +6,27 @@
   <title>Игровые кейсы — разборы сцен</title>
   <meta name="description" content="Одна игра, одна сцена, одна механика под лупой.">
   <meta name="robots" content="index,follow">
-  <link rel="canonical" href="http://127.0.0.1:8000/network/cases/">
+  <link rel="canonical" href="https://joo231.github.io/mechanics-library/cases/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Игровые кейсы — разборы сцен">
   <meta property="og:description" content="Одна игра, одна сцена, одна механика под лупой.">
-  <meta property="og:url" content="http://127.0.0.1:8000/network/cases/">
+  <meta property="og:url" content="https://joo231.github.io/mechanics-library/cases/">
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Игровые кейсы — разборы сцен",
-    "url": "http://127.0.0.1:8000/network/cases/",
+    "url": "https://joo231.github.io/mechanics-library/cases/",
     "description": "Одна игра, одна сцена, одна механика под лупой.",
     "inLanguage": "ru",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Игровые кейсы",
-      "url": "http://127.0.0.1:8000/network/cases/"
+      "url": "https://joo231.github.io/mechanics-library/cases/"
     }
   }
   </script>
@@ -33,7 +34,7 @@
 <body data-accent="rust">
   <header class="top">
     <a class="brand" href="index.html">Игровые кейсы</a>
-    <nav class="net-nav" aria-label="Сеть сайтов"><a href="http://127.0.0.1:8000/">Библиотека механик</a> · <a href="http://127.0.0.1:8000/network/digest/">Дайджест механик</a> · <a href="http://127.0.0.1:8000/network/journal/">Журнал дизайна</a> · <a href="http://127.0.0.1:8000/network/fieldnotes/">Полевые заметки</a> · <a href="http://127.0.0.1:8000/network/glossary/">Словарь механик</a> · <a href="http://127.0.0.1:8000/network/cases/" class="is-current">Игровые кейсы</a> · <a href="http://127.0.0.1:8000/network/workshop/">Мастерская</a></nav>
+    <nav class="net-nav" aria-label="Сеть сайтов"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> · <a href="https://joo231.github.io/mechanics-library/digest/">Дайджест механик</a> · <a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> · <a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a> · <a href="https://joo231.github.io/mechanics-library/glossary/">Словарь механик</a> · <a href="https://joo231.github.io/mechanics-library/cases/" class="is-current">Игровые кейсы</a> · <a href="https://joo231.github.io/mechanics-library/workshop/">Мастерская</a></nav>
   </header>
   <main class="wrap">
 
@@ -41,12 +42,34 @@
     <h1>Игровые кейсы</h1>
     <p>Одна игра, одна сцена, одна механика под лупой.</p>
   </section>
+  
+  <section class="lab" data-slider>
+    <h2>Лента кейсов</h2>
+    <div class="rail">
+      <button type="button" data-prev aria-label="Назад">←</button>
+      <div class="rail-track" data-track><a class="rail-card" href="celeste-dash-readability.html"><h3>Celeste: рывок, который читается телом</h3><p>Почему рывок в Celeste учит через анимацию и отказ, а не через абзац правил.</p></a><a class="rail-card" href="hades-room-reward.html"><h3>Hades: комната как обещание награды</h3><p>Как выбор двери превращает бой в решение, а не в коридор монстров.</p></a><a class="rail-card" href="super-metroid-gate.html"><h3>Super Metroid: врата, которые учат способности</h3><p>Пространство показывает правило раньше инвентаря.</p></a><a class="rail-card" href="xcom-cover-language.html"><h3>XCOM: укрытия как язык</h3><p>Пол-щита и полное укрытие читаются быстрее, чем абзац шансов.</p></a></div>
+      <button type="button" data-next aria-label="Вперёд">→</button>
+    </div>
+  </section>
+
+  
+  <section class="lab" id="signal-beat">
+    <h2>Ритм намёка</h2>
+    <p>Сначала намёк, потом удар. Так проверяют telegraphing на чужом сайте сети.</p>
+    <label>Окно <input type="range" id="beat-lag" min="200" max="1200" step="50" value="450"> <span id="beat-lag-out"></span></label>
+    <div class="actions">
+      <button type="button" data-warn>Намёк</button>
+      <button type="button" data-hit>Удар</button>
+    </div>
+    <p class="out" data-log>Ждём намёк…</p>
+  </section>
+
   <article class="case"><div class="meta">2026-12-10 · кейс</div><h2><a href="celeste-dash-readability.html">Celeste: рывок, который читается телом</a></h2><p>Почему рывок в Celeste учит через анимацию и отказ, а не через абзац правил.</p></article><article class="case"><div class="meta">2026-12-10 · кейс</div><h2><a href="hades-room-reward.html">Hades: комната как обещание награды</a></h2><p>Как выбор двери превращает бой в решение, а не в коридор монстров.</p></article><article class="case"><div class="meta">2026-12-10 · кейс</div><h2><a href="super-metroid-gate.html">Super Metroid: врата, которые учат способности</a></h2><p>Пространство показывает правило раньше инвентаря.</p></article><article class="case"><div class="meta">2026-12-10 · кейс</div><h2><a href="xcom-cover-language.html">XCOM: укрытия как язык</a></h2><p>Пол-щита и полное укрытие читаются быстрее, чем абзац шансов.</p></article>
-  <section class="case"><h2>Ещё в сети</h2><ul><li><a href="http://127.0.0.1:8000/network/digest/">Дайджест механик</a> — Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.</li><li><a href="http://127.0.0.1:8000/network/journal/">Журнал дизайна</a> — Длинные эссе: одна механика без учебникового тумана.</li><li><a href="http://127.0.0.1:8000/network/fieldnotes/">Полевые заметки</a> — Короткие студийные упражнения, которые можно прогнать в greybox до обеда.</li><li><a href="http://127.0.0.1:8000/network/glossary/">Словарь механик</a> — Простые статьи-определения со ссылками на карточки каталога.</li><li><a href="http://127.0.0.1:8000/network/workshop/">Мастерская</a> — Чеклисты и шаблоны разбора для плейтестов.</li><li><a href="http://127.0.0.1:8000/">Библиотека механик</a> — карточки для цитирования</li></ul></section>
+  <section class="case"><h2>Ещё в сети</h2><ul><li><a href="https://joo231.github.io/mechanics-library/digest/">Дайджест механик</a> — Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.</li><li><a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> — Длинные эссе: одна механика без учебникового тумана.</li><li><a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a> — Короткие студийные упражнения, которые можно прогнать в greybox до обеда.</li><li><a href="https://joo231.github.io/mechanics-library/glossary/">Словарь механик</a> — Простые статьи-определения со ссылками на карточки каталога.</li><li><a href="https://joo231.github.io/mechanics-library/workshop/">Мастерская</a> — Чеклисты и шаблоны разбора для плейтестов.</li><li><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> — карточки для цитирования</li></ul></section>
 
   </main>
   <footer class="foot">
-    <p>Часть сети <a href="http://127.0.0.1:8000/">Библиотеки механик</a>. Обновлено 2026-12-10.</p>
+    <p>Часть сети <a href="https://joo231.github.io/mechanics-library/library/">Библиотеки механик</a>. Обновлено 2026-12-10.</p>
     <p class="foot-links">
       <a href="sitemap.xml">Sitemap</a> ·
       <a href="robots.txt">robots.txt</a> ·

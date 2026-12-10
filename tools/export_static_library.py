@@ -66,6 +66,69 @@ CSS = r"""
 .foot a{color:var(--ink)}
 .crumbs{font-size:.88rem;color:var(--muted);margin:1rem 0}
 .crumbs a{color:var(--accent);text-decoration:none}
+.shelf-rail{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:center;margin:0 0 1.6rem}
+.shelf-track{display:flex;gap:.85rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .7rem;scrollbar-width:thin}
+.shelf-card{flex:0 0 min(280px,78vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;display:flex;flex-direction:column;gap:.55rem}
+.shelf-card a{text-decoration:none;color:inherit;flex:1}
+.signal-lab,.compare-tray{margin:1.2rem 0 1.6rem}
+.signal-lab{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+.signal-actions{display:flex;gap:.5rem;flex-wrap:wrap}.signal-log{font-family:var(--mono);color:var(--accent-2);font-size:.92rem}
+.compare-tray{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:40;width:min(640px,calc(100% - 1.5rem));background:rgba(16,20,24,.92);color:#f4f6f8;border-radius:14px;padding:.75rem 1rem}
+.compare-chip{color:#9ec5ff;text-decoration:none;font-weight:650}
+.btn{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.4rem .75rem;cursor:pointer}
+.btn.tiny{font-size:.82rem}.btn.ghost{background:transparent}
+"""
+
+INTERACT_JS = r"""
+(function(){
+  const KEY='ml-compare';
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
+  const write=(list)=>{localStorage.setItem(KEY,JSON.stringify(list.slice(0,2)));render()};
+  function render(){
+    const tray=document.getElementById('compare-tray'); if(!tray) return;
+    const list=read(); if(!list.length){tray.hidden=true;return}
+    tray.hidden=false;
+    tray.innerHTML='<div><strong>Сравнение</strong> '+list.map(i=>'<a class="compare-chip" href="'+i.url+'">'+i.title+'</a>').join(' · ')+
+      (list.length===2?' <button type="button" class="btn tiny" id="compare-open">Рядом</button>':'')+
+      ' <button type="button" class="btn tiny ghost" id="compare-clear">Очистить</button></div>';
+    const c=document.getElementById('compare-clear'); if(c) c.onclick=()=>write([]);
+    const o=document.getElementById('compare-open'); if(o) o.onclick=()=>{const [a,b]=read(); if(a) window.open(a.url,'_blank'); if(b) setTimeout(()=>window.open(b.url,'_blank'),200)};
+  }
+  function bindCompare(){
+    document.querySelectorAll('[data-compare]').forEach(btn=>{
+      btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();
+        const item={title:btn.getAttribute('data-title')||'Карточка',url:btn.getAttribute('data-url')||'#'};
+        const list=read().filter(x=>x.url!==item.url); list.push(item); write(list); btn.classList.add('is-on');
+      });
+    });
+  }
+  function initSignal(){
+    const root=document.getElementById('signal-lab'); if(!root) return;
+    const warn=root.querySelector('[data-warn]'), hit=root.querySelector('[data-hit]');
+    const lag=root.querySelector('#signal-lag'), lagOut=root.querySelector('#signal-lag-out'), log=root.querySelector('[data-log]');
+    let armed=false, at=0;
+    const sync=()=>{lagOut.textContent=lag.value+' мс'}; lag.addEventListener('input',sync); sync();
+    warn.onclick=()=>{armed=true;at=performance.now();log.textContent='Намёк дан. Ждём удар…'};
+    hit.onclick=()=>{
+      if(!armed){log.textContent='Сначала дайте намёк — иначе удар внезапный.';return}
+      const d=Math.round(performance.now()-at); armed=false;
+      log.textContent=d<Number(lag.value)?('Удар через '+d+' мс. Слишком рано.'):('Удар через '+d+' мс. Окно честное.');
+    };
+  }
+  function initShelf(){
+    const track=document.querySelector('[data-shelf-slider]'); if(!track) return;
+    const prev=document.querySelector('[data-shelf-prev]'), next=document.querySelector('[data-shelf-next]');
+    const step=()=>Math.min(track.clientWidth*0.8,320);
+    if(prev) prev.onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+    if(next) next.onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(!document.getElementById('compare-tray')){
+      const t=document.createElement('div'); t.id='compare-tray'; t.className='compare-tray'; t.hidden=true; document.body.appendChild(t);
+    }
+    bindCompare(); render(); initSignal(); initShelf();
+  });
+})();
 """
 
 
@@ -101,6 +164,7 @@ def shell(title: str, description: str, canonical: str, body: str, active: str =
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{canonical}">
 <link rel="stylesheet" href="{LIB}/site.css">
+<script defer src="{LIB}/interact.js"></script>
 </head>
 <body>
 <header class="top">
@@ -122,6 +186,7 @@ def main() -> None:
     translation.activate("ru")
     OUT.mkdir(parents=True, exist_ok=True)
     write(OUT / "site.css", CSS)
+    write(OUT / "interact.js", INTERACT_JS)
 
     cats = list(Category.objects.all().order_by("sort_order", "name"))
     mechs = list(
@@ -135,7 +200,8 @@ def main() -> None:
         for c in cats
     )
     feat_cards = "".join(
-        f'<a class="card" href="{LIB}/m/{escape(m.slug)}.html"><div class="kicker">{escape(m.category.name)}</div><h3>{escape(m.title)}</h3><p>{escape(m.one_liner or "")}</p></a>'
+        f'<article class="shelf-card"><a href="{LIB}/m/{escape(m.slug)}.html"><div class="kicker">{escape(m.category.name)} · {escape(m.get_complexity_display())}</div><h3>{escape(m.title)}</h3><p>{escape(m.one_liner or "")}</p></a>'
+        f'<button type="button" class="btn tiny" data-compare data-title="{escape(m.title)}" data-url="{LIB}/m/{escape(m.slug)}.html">Сравнить</button></article>'
         for m in featured
     )
     home = f"""
@@ -143,13 +209,27 @@ def main() -> None:
   <h1>Библиотека механик</h1>
   <p>Открытый каталог игровых, дизайнерских и сюжетных механик. {len(mechs)} карточек с определениями, примерами и связями.</p>
   <form class="search" action="{LIB}/search.html" method="get">
-    <input type="search" name="q" id="q" placeholder="Найти механику: stamina, branching, fog of war…">
+    <input type="search" name="q" id="q" placeholder="Найти механику…">
   </form>
 </section>
 <h2 class="section-title">Полки</h2>
 <div class="grid">{cat_cards}</div>
+<section class="signal-lab" id="signal-lab">
+  <h2>Лаборатория сигнала</h2>
+  <p>Сначала намёк, потом удар. Подберите задержку — так руками проверяют telegraphing.</p>
+  <label>Окно <input type="range" id="signal-lag" min="200" max="1200" step="50" value="450"> <span id="signal-lag-out"></span></label>
+  <div class="signal-actions">
+    <button type="button" class="btn" data-warn>Дать намёк</button>
+    <button type="button" class="btn" data-hit>Удар</button>
+  </div>
+  <p class="signal-log" data-log>Ждём намёк…</p>
+</section>
 <h2 class="section-title">Из каталога</h2>
-<div class="grid">{feat_cards}</div>
+<div class="shelf-rail">
+  <button type="button" class="btn tiny" data-shelf-prev>←</button>
+  <div class="shelf-track" data-shelf-slider>{feat_cards}</div>
+  <button type="button" class="btn tiny" data-shelf-next>→</button>
+</div>
 """
     write(
         OUT / "index.html",
@@ -189,7 +269,10 @@ fetch(base + '/search-index.json').then(r => r.json()).then(data => {{
   function render() {{
     const q = (input.value || '').trim().toLowerCase();
     const hits = !q ? data.slice(0, 48) : data.filter(x => (x.title + ' ' + x.one_liner + ' ' + x.category).toLowerCase().includes(q)).slice(0, 72);
-    box.innerHTML = hits.map(m => `<a class="card" href="${{base}}/m/${{m.slug}}.html"><div class="kicker">${{m.category}}</div><h3>${{m.title}}</h3><p>${{m.one_liner}}</p></a>`).join('') || '<p>Ничего не найдено.</p>';
+    box.innerHTML = hits.map(m => `<article class="card"><a href="${{base}}/m/${{m.slug}}.html"><div class="kicker">${{m.category}}</div><h3>${{m.title}}</h3><p>${{m.one_liner}}</p></a><button type="button" class="btn tiny" data-compare data-title="${{m.title}}" data-url="${{base}}/m/${{m.slug}}.html">Сравнить</button></article>`).join('') || '<p>Ничего не найдено.</p>';
+    document.querySelectorAll('[data-compare]').forEach(btn=>{{
+      btn.onclick=e=>{{e.preventDefault();e.stopPropagation();const item={{title:btn.dataset.title,url:btn.dataset.url}};const KEY='ml-compare';let list=[];try{{list=JSON.parse(localStorage.getItem(KEY)||'[]')}}catch{{}}list=list.filter(x=>x.url!==item.url);list.push(item);localStorage.setItem(KEY,JSON.stringify(list.slice(0,2)));location.reload();}};
+    }});
   }}
   input.addEventListener('input', render);
   render();
@@ -253,6 +336,7 @@ fetch(base + '/search-index.json').then(r => r.json()).then(data => {{
 <article>
   <h1>{escape(m.title)}</h1>
   <p class="one-liner">{escape(m.one_liner or "")}</p>
+  <p><button type="button" class="btn tiny" data-compare data-title="{escape(m.title)}" data-url="{LIB}/m/{escape(m.slug)}.html">Сравнить с другой</button></p>
   <div class="chips">{tags}</div>
   {''.join(sections)}
   {"<h2 class='section-title'>Связанные</h2><div class='grid'>" + related + "</div>" if related else ""}

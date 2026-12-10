@@ -32,14 +32,34 @@
   {% endfor %}
 </div>
 
+<section class="panel signal-lab" id="signal-lab" aria-label="Лаборатория сигнала">
+  <h2>Лаборатория сигнала</h2>
+  <p>Уникальный тренажёр: сначала дайте намёк, потом удар. Подберите задержку — так проверяют telegraphing руками.</p>
+  <div class="signal-controls">
+    <label>Окно честности <input type="range" id="signal-lag" min="200" max="1200" step="50" value="450"> <span id="signal-lag-out"></span></label>
+  </div>
+  <div class="signal-actions">
+    <button type="button" class="btn" data-warn>Дать намёк</button>
+    <button type="button" class="btn secondary" data-hit>Удар</button>
+  </div>
+  <p class="signal-log" data-log>Ждём намёк…</p>
+</section>
+
 <h2 class="section-title">{% trans "Featured" %}</h2>
-<div class="grid">
-  {% for m in featured %}
-  <a class="card" href="{{ m.get_absolute_url }}">
-    <div class="kicker">{{ m.category.name }} · ♥ {{ m.likes_count }}</div>
-    <h3>{{ m.title }}</h3>
-    <p>{{ m.one_liner }}</p>
-  </a>
-  {% endfor %}
+<div class="shelf-rail">
+  <button type="button" class="btn tiny ghost" data-shelf-prev aria-label="Назад">←</button>
+  <div class="shelf-track" data-shelf-slider>
+    {% for m in featured %}
+    <article class="card shelf-card">
+      <a href="{{ m.get_absolute_url }}">
+        <div class="kicker">{{ m.category.name }} · ♥ {{ m.likes_count }} · {{ m.get_complexity_display }}</div>
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.one_liner }}</p>
+      </a>
+      <button type="button" class="btn tiny compare-add" data-compare data-title="{{ m.title }}" data-url="{{ m.get_absolute_url }}">Сравнить</button>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" class="btn tiny ghost" data-shelf-next aria-label="Вперёд">→</button>
 </div>
 {% endblock %}

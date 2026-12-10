@@ -14,6 +14,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,16 +42,35 @@
     <h1>Полевые заметки</h1>
     <p>Короткие студийные упражнения, которые можно прогнать в greybox до обеда.</p>
   </section>
+  
+  <section class="lab" data-slider>
+    <h2>Упражнения</h2>
+    <div class="rail">
+      <button type="button" data-prev aria-label="Назад">←</button>
+      <div class="rail-track" data-track><a class="rail-card" href="five-minute-mode-audit.html"><h3>Аудит режимов за 5 минут</h3><p>Назвать режим, показать намёк, сломать сцену.</p></a><a class="rail-card" href="sticker-loop.html"><h3>Петля на трёх стикерах</h3><p>Действие / ответ / рост — без UI и без мета-прогрессии.</p></a><a class="rail-card" href="cliche-invert.html"><h3>Инверсия клише</h3><p>Выписать штамп, запретить его, найти оставшуюся фантазию.</p></a><a class="rail-card" href="one-room-risk.html"><h3>Одна комната риска</h3><p>Страх, цена и обещание — только геометрией.</p></a></div>
+      <button type="button" data-next aria-label="Вперёд">→</button>
+    </div>
+  </section>
+
+  
+  <section class="lab" id="tension-lab">
+    <h2>Лаборатория риска</h2>
+    <p>Потяните ползунки: когда цена и приз спорят, решение живое.</p>
+    <label>Риск <input type="range" id="risk" min="1" max="10" value="6"> </label>
+    <label>Награда <input type="range" id="reward" min="1" max="10" value="7"> </label>
+    <p class="out" data-out></p>
+  </section>
+
   <article class="drill">
   <div class="meta">DRILL · 2026-12-10</div>
   <h2><a href="five-minute-mode-audit.html">Аудит режимов за 5 минут</a></h2>
   <p>Назвать режим, показать намёк, сломать сцену.</p>
-  <ol><li>Выберите одного врага или NPC.</li><li>Назовите 3 режима одним глаголом каждый.</li><li>Для каждого режима — один видимый намёк (поза, звук, свет).</li><li>Сломайте сцену (стан, отвлечение). Куда ИИ возвращается?</li><li>Сверьте с карточкой <a href="https://joo231.github.io/mechanics-library/library/m/state-machines.html">режимов поведения</a>.</li></ol>
+  <ol><li>Выберите одного врага или NPC.</li><li>Назовите 3 режима одним глаголом каждый.</li><li>Для каждого режима — один видимый намёк (поза, звук, свет).</li><li>Сломайте сцену (стан, отвлечение). Куда ИИ возвращается?</li><li>Сверьте с карточкой <a href="https://joo231.github.io/mechanics-library/library/m/rezhimy-vraga.html">режимов поведения</a>.</li></ol>
 </article><article class="drill">
   <div class="meta">DRILL · 2026-12-10</div>
   <h2><a href="sticker-loop.html">Петля на трёх стикерах</a></h2>
   <p>Действие / ответ / рост — без UI и без мета-прогрессии.</p>
-  <ol><li>Стикер 1: глагол игрока.</li><li>Стикер 2: что отвечает мир за 1 секунду.</li><li>Стикер 3: что становится чуть лучше.</li><li>Сыграйте 90 секунд. Если скука раньше — чините глагол.</li><li>Только потом открывайте <a href="https://joo231.github.io/mechanics-library/library/m/core-loop.html">Core Loop</a> и думайте о сезоне.</li></ol>
+  <ol><li>Стикер 1: глагол игрока.</li><li>Стикер 2: что отвечает мир за 1 секунду.</li><li>Стикер 3: что становится чуть лучше.</li><li>Сыграйте 90 секунд. Если скука раньше — чините глагол.</li><li>Только потом открывайте <a href="https://joo231.github.io/mechanics-library/library/m/igrovoy-tsikl.html">Core Loop</a> и думайте о сезоне.</li></ol>
 </article><article class="drill">
   <div class="meta">DRILL · 2026-12-10</div>
   <h2><a href="cliche-invert.html">Инверсия клише</a></h2>

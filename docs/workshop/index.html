@@ -14,6 +14,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,6 +42,37 @@
     <h1>Мастерская</h1>
     <p>Чеклисты и шаблоны разбора для плейтестов.</p>
   </section>
+  
+  <section class="lab" data-slider>
+    <h2>Листы мастерской</h2>
+    <div class="rail">
+      <button type="button" data-prev aria-label="Назад">←</button>
+      <div class="rail-track" data-track><a class="rail-card" href="playtest-sheet.html"><h3>Лист плейтеста на 20 минут</h3><p>Короткий шаблон: что понял игрок, где застрял, где соврал себе.</p></a><a class="rail-card" href="signal-checklist.html"><h3>Чеклист сигналов</h3><p>Пять вопросов, которые отделяют намёк от украшения.</p></a><a class="rail-card" href="critique-template.html"><h3>Шаблон критики механики</h3><p>Как разобрать чужую сцену без воды и без личных вкусов.</p></a><a class="rail-card" href="greybox-day-plan.html"><h3>План greybox-дня</h3><p>Расписание на 6 часов без финального арта.</p></a></div>
+      <button type="button" data-next aria-label="Вперёд">→</button>
+    </div>
+  </section>
+
+  
+  <section class="lab" id="tension-lab">
+    <h2>Лаборатория риска</h2>
+    <p>Потяните ползунки: когда цена и приз спорят, решение живое.</p>
+    <label>Риск <input type="range" id="risk" min="1" max="10" value="6"> </label>
+    <label>Награда <input type="range" id="reward" min="1" max="10" value="7"> </label>
+    <p class="out" data-out></p>
+  </section>
+
+  
+  <section class="lab" id="signal-beat">
+    <h2>Ритм намёка</h2>
+    <p>Сначала намёк, потом удар. Так проверяют telegraphing на чужом сайте сети.</p>
+    <label>Окно <input type="range" id="beat-lag" min="200" max="1200" step="50" value="450"> <span id="beat-lag-out"></span></label>
+    <div class="actions">
+      <button type="button" data-warn>Намёк</button>
+      <button type="button" data-hit>Удар</button>
+    </div>
+    <p class="out" data-log>Ждём намёк…</p>
+  </section>
+
   <article class="sheet"><div class="meta">SHEET · 2026-12-10</div><h2><a href="playtest-sheet.html">Лист плейтеста на 20 минут</a></h2><p>Короткий шаблон: что понял игрок, где застрял, где соврал себе.</p></article><article class="sheet"><div class="meta">SHEET · 2026-12-10</div><h2><a href="signal-checklist.html">Чеклист сигналов</a></h2><p>Пять вопросов, которые отделяют намёк от украшения.</p></article><article class="sheet"><div class="meta">SHEET · 2026-12-10</div><h2><a href="critique-template.html">Шаблон критики механики</a></h2><p>Как разобрать чужую сцену без воды и без личных вкусов.</p></article><article class="sheet"><div class="meta">SHEET · 2026-12-10</div><h2><a href="greybox-day-plan.html">План greybox-дня</a></h2><p>Расписание на 6 часов без финального арта.</p></article>
   <article class="sheet"><h2>Сеть</h2><ul><li><a href="https://joo231.github.io/mechanics-library/digest/">Дайджест механик</a> — Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.</li><li><a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> — Длинные эссе: одна механика без учебникового тумана.</li><li><a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a> — Короткие студийные упражнения, которые можно прогнать в greybox до обеда.</li><li><a href="https://joo231.github.io/mechanics-library/glossary/">Словарь механик</a> — Простые статьи-определения со ссылками на карточки каталога.</li><li><a href="https://joo231.github.io/mechanics-library/cases/">Игровые кейсы</a> — Одна игра, одна сцена, одна механика под лупой.</li><li><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> — карточки для цитирования</li></ul></article>
 

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>http://127.0.0.1:8000/network/cases/</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/cases/celeste-dash-readability.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/cases/hades-room-reward.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/cases/super-metroid-gate.html</loc><changefreq>monthly</changefreq></url>
-<url><loc>http://127.0.0.1:8000/network/cases/xcom-cover-language.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/cases/</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/cases/celeste-dash-readability.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/cases/hades-room-reward.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/cases/super-metroid-gate.html</loc><changefreq>monthly</changefreq></url>
+<url><loc>https://joo231.github.io/mechanics-library/cases/xcom-cover-language.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

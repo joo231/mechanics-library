@@ -18,11 +18,14 @@
 </section>
 <div class="grid">
   {% for m in mechanics %}
-  <a class="card" href="{{ m.get_absolute_url }}">
-    <div class="kicker">{{ m.category.name }}</div>
-    <h3>{{ m.title }}</h3>
-    <p>{{ m.one_liner }}</p>
-  </a>
+  <article class="card card-with-action">
+    <a href="{{ m.get_absolute_url }}">
+      <div class="kicker">{{ m.category.name }} · {{ m.get_complexity_display }}</div>
+      <h3>{{ m.title }}</h3>
+      <p>{{ m.one_liner }}</p>
+    </a>
+    <button type="button" class="btn tiny compare-add" data-compare data-title="{{ m.title }}" data-url="{{ m.get_absolute_url }}">Сравнить</button>
+  </article>
   {% empty %}
   <p>{% trans "Nothing found." %}</p>
   {% endfor %}

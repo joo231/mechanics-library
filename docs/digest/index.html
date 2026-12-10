@@ -14,6 +14,7 @@
   <meta property="og:locale" content="ru_RU">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,6 +43,28 @@
     <h1>Дайджест механик</h1>
     <p>Еженедельные заметки: что вышло, что сломалось и что дизайнеры переиспользовали.</p>
   </section>
+  
+  <section class="lab" data-slider>
+    <h2>Лента заметок</h2>
+    <div class="rail">
+      <button type="button" data-prev aria-label="Назад">←</button>
+      <div class="rail-track" data-track><a class="rail-card" href="modes-players-can-read.html"><h3>Режимы, которые игрок читает без туториала</h3><p>Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.</p></a><a class="rail-card" href="soft-affinity-without-romance-meters.html"><h3>Привязанность без романтических шкал</h3><p>Когда шкала отношений торчит поверх мира, фантазия умирает первой.</p></a><a class="rail-card" href="loop-that-survives-a-battle-pass.html"><h3>Петля, которая выживает под боевым пропуском</h3><p>Если короткий повтор пустой, сезонный контент только маскирует дыру.</p></a><a class="rail-card" href="telegraph-before-damage.html"><h3>Намёк до урона, а не после смерти</h3><p>Если удар «внезапный», чаще виноват не баланс, а молчаливый сигнал.</p></a><a class="rail-card" href="fog-of-war-is-a-promise.html"><h3>Туман войны — это обещание, не декорация</h3><p>Скрытая карта работает, только если неизвестность честная и интересная.</p></a></div>
+      <button type="button" data-next aria-label="Вперёд">→</button>
+    </div>
+  </section>
+
+  
+  <section class="lab" id="signal-beat">
+    <h2>Ритм намёка</h2>
+    <p>Сначала намёк, потом удар. Так проверяют telegraphing на чужом сайте сети.</p>
+    <label>Окно <input type="range" id="beat-lag" min="200" max="1200" step="50" value="450"> <span id="beat-lag-out"></span></label>
+    <div class="actions">
+      <button type="button" data-warn>Намёк</button>
+      <button type="button" data-hit>Удар</button>
+    </div>
+    <p class="out" data-log>Ждём намёк…</p>
+  </section>
+
   <div class="grid">
     <article class="story">
       <div class="meta">2026-12-10 · главная заметка</div>
@@ -49,7 +72,7 @@
       <p>Как цепочка покой → бой → поиск снимает «чёрный ящик» у вражеского поведения.</p>
     </article>
     <div class="side">
-      <article class="story"><div class="meta">коротко</div><h2><a href="soft-affinity-without-romance-meters.html">Мягкая привязанность без романтических шкал</a></h2><p>Когда шкала отношений торчит поверх мира, фантазия умирает первой.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="loop-that-survives-a-battle-pass.html">Петля, которая выживает под боевым пропуском</a></h2><p>Если 40 секунд геймплея пустые, сезонный контент только маскирует дыру.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="telegraph-before-damage.html">Намёк до урона, а не после смерти</a></h2><p>Если удар «внезапный», чаще виноват не баланс, а молчаливый сигнал.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="fog-of-war-is-a-promise.html">Туман войны — это обещание, не декорация</a></h2><p>Скрытая карта работает, только если неизвестность честная и интересная.</p></article>
+      <article class="story"><div class="meta">коротко</div><h2><a href="soft-affinity-without-romance-meters.html">Привязанность без романтических шкал</a></h2><p>Когда шкала отношений торчит поверх мира, фантазия умирает первой.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="loop-that-survives-a-battle-pass.html">Петля, которая выживает под боевым пропуском</a></h2><p>Если короткий повтор пустой, сезонный контент только маскирует дыру.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="telegraph-before-damage.html">Намёк до урона, а не после смерти</a></h2><p>Если удар «внезапный», чаще виноват не баланс, а молчаливый сигнал.</p></article><article class="story"><div class="meta">коротко</div><h2><a href="fog-of-war-is-a-promise.html">Туман войны — это обещание, не декорация</a></h2><p>Скрытая карта работает, только если неизвестность честная и интересная.</p></article>
     </div>
   </div>
   <section class="panel"><h2>В сети</h2><ul><li><a href="https://joo231.github.io/mechanics-library/journal/">Журнал дизайна</a> — Длинные эссе: одна механика без учебникового тумана.</li><li><a href="https://joo231.github.io/mechanics-library/fieldnotes/">Полевые заметки</a> — Короткие студийные упражнения, которые можно прогнать в greybox до обеда.</li><li><a href="https://joo231.github.io/mechanics-library/glossary/">Словарь механик</a> — Простые статьи-определения со ссылками на карточки каталога.</li><li><a href="https://joo231.github.io/mechanics-library/cases/">Игровые кейсы</a> — Одна игра, одна сцена, одна механика под лупой.</li><li><a href="https://joo231.github.io/mechanics-library/workshop/">Мастерская</a> — Чеклисты и шаблоны разбора для плейтестов.</li><li><a href="https://joo231.github.io/mechanics-library/library/">Библиотека механик</a> — карточки для цитирования</li></ul></section>

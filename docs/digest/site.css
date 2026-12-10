@@ -20,3 +20,14 @@
 .foot{padding:1.5rem 0 2.2rem;color:var(--muted);font-size:.9rem}.foot a{color:var(--ink)}
 .article-body{max-width:40rem}.article-body h1{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.5rem);letter-spacing:-.02em}
 .article-body p{font-size:1.05rem}.article-body .lede{font-size:1.18rem;color:var(--muted)}
+
+
+.rail{display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:center;margin:1rem 0 1.6rem}
+.rail-track{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .7rem;scrollbar-width:thin}
+.rail-card{flex:0 0 min(260px,78vw);scroll-snap-align:start;background:var(--card,#fff);border:1px solid var(--line,#c9d3de);border-radius:10px;padding:.9rem 1rem;text-decoration:none;color:inherit}
+.rail-card h3{margin:.2rem 0 .4rem;font-size:1.05rem}.rail-card p{margin:0;color:var(--muted,#5b6b7c);font-size:.92rem}
+.lab{margin:1.2rem 0 1.8rem;padding:1rem 1.1rem;border:1px solid var(--line,#c9d3de);border-radius:12px;background:rgba(255,255,255,.55)}
+.lab label{display:block;margin:.45rem 0;color:var(--muted,#5b6b7c)}.lab input[type=range]{width:min(280px,80%);vertical-align:middle}
+.lab .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.lab button{font:inherit;border:1px solid var(--line,#c9d3de);background:#fff;border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.lab .out{margin:.7rem 0 0;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}

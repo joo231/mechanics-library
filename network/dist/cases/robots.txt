@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: http://127.0.0.1:8000/network/cases/sitemap.xml
+Sitemap: https://joo231.github.io/mechanics-library/cases/sitemap.xml

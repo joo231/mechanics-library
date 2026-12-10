@@ -15,6 +15,9 @@
     </div>
     <h1>{{ mechanic.title }}</h1>
     <p class="one-liner">{{ mechanic.one_liner }}</p>
+    <p>
+      <button type="button" class="btn tiny" data-compare data-title="{{ mechanic.title }}" data-url="{{ request.path }}">Сравнить с другой</button>
+    </p>
 
     <section class="react-panel" aria-label="{% trans "Reactions" %}">
       <div class="react-stats">
