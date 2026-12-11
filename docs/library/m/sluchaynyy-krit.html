@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Случайный крит — Mechanics Library</title>
-<meta name="description" content="«Случайный крит» меняет решение до результата, а не после таблицы.">
+<meta name="description" content="Шанс критического удара роллится на каждый удар, а не выдаётся по расписанию.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/sluchaynyy-krit.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Случайный крит — Mechanics Library">
-<meta property="og:description" content="«Случайный крит» меняет решение до результата, а не после таблицы.">
+<meta property="og:description" content="Шанс критического удара роллится на каждый удар, а не выдаётся по расписанию.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/sluchaynyy-krit.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Случайный крит</p>
 <article>
   <h1>Случайный крит</h1>
-  <p class="one-liner">«Случайный крит» меняет решение до результата, а не после таблицы.</p>
+  <p class="one-liner">Шанс критического удара роллится на каждый удар, а не выдаётся по расписанию.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Случайный крит" data-url="https://joo231.github.io/mechanics-library/library/m/sluchaynyy-krit.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">mechanic</span><span class="chip">speaking</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Хороша в прототипе на одной комнате: без мета-меню и без сезонного пасса поверх пустой петли.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Случайный крит» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Хороша в прототипе на одной комнате: без мета-меню и без сезонного пасса поверх пустой петли.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- design drills
-- prototypes</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Случайный крит» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Игрок бьёт с известным процентом крита: иногда удар «пробивает» в разы сильнее, иногда остаётся обычным. Математика держит средний DPS, а отдельный удар всегда непредсказуем.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) На удар берётся шанс из статов и баффов.
+2) Система бросает ролл: крит или нет.
+3) При крите применяется множитель урона и отдельный VFX.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Сейчас либо обычный удар, либо всплеск — ролл решает».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В ARPG, MMO и шутерах, где разброс урона оживляет бой без смены оружия.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В Diablo и Path of Exile крит строит целые билды вокруг шанса и множителя. Если крит сделать гарантированным каждые N ударов, пропадает азарт «сейчас пробьёт», зато появляется ритм, удобный для спидрана.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Diablo: crit chance / crit damage
+- Path of Exile: crit multi builds
+- шутеры с random headshot-like multipliers</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Случайный крит» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

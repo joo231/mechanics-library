@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Спавн предмета — Mechanics Library</title>
-<meta name="description" content="Слот создаёт проп в мире, а не только иконку.">
+<meta name="description" content="Слот создаёт проп в мире, а не только иконку в HUD.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/spavn-predmeta.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Спавн предмета — Mechanics Library">
-<meta property="og:description" content="Слот создаёт проп в мире, а не только иконку.">
+<meta property="og:description" content="Слот создаёт проп в мире, а не только иконку в HUD.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/spavn-predmeta.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,14 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Спавн предмета</p>
 <article>
   <h1>Спавн предмета</h1>
-  <p class="one-liner">Слот создаёт проп в мире, а не только иконку.</p>
+  <p class="one-liner">Слот создаёт проп в мире, а не только иконку в HUD.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Спавн предмета" data-url="https://joo231.github.io/mechanics-library/library/m/spavn-predmeta.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">items</span><span class="chip">tools</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Инвентарь становится фабрикой коротких инструментов.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Спавн предмета» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Инвентарь становится фабрикой коротких инструментов.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- spawnables</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Спавн предмета» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Инвентарь — фабрика коротких инструментов: поставил турель, кинул мост, создал укрытие. Предмет становится геометрией.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) По подтверждению заспавньте физический объект.
+2) Ограничьте число живых пропов.
+3) Дайте разрушение/подбор обратно.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Поставил щит-стенку — теперь это часть комнаты».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В билдерах на арене, тактике и геройских шутерах с деплоем.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В TF2 buildings и в многих hero-shooter deployables инвентарь меняет карту. Чисто UI-иконка без пропа в мире не даёт позиционной игры.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- TF2 engineer
+- deployable cover
+- placeable gadgets</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Спавн предмета» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Буфер прыжка — Mechanics Library</title>
-<meta name="description" content="Игрок читает «буфер прыжка» как смену доступных глаголов в сцене.">
+<meta name="description" content="Прыжок, нажатый чуть раньше приземления, срабатывает в кадр касания — input buffer.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/bufer-pryzhka.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Буфер прыжка — Mechanics Library">
-<meta property="og:description" content="Игрок читает «буфер прыжка» как смену доступных глаголов в сцене.">
+<meta property="og:description" content="Прыжок, нажатый чуть раньше приземления, срабатывает в кадр касания — input buffer.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/bufer-pryzhka.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/economy.html">Экономика</a> / Буфер прыжка</p>
 <article>
   <h1>Буфер прыжка</h1>
-  <p class="one-liner">Игрок читает «буфер прыжка» как смену доступных глаголов в сцене.</p>
+  <p class="one-liner">Прыжок, нажатый чуть раньше приземления, срабатывает в кадр касания — input buffer.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Буфер прыжка" data-url="https://joo231.github.io/mechanics-library/library/m/bufer-pryzhka.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">mechanic</span><span class="chip">speaking</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">«Буфер прыжка» даёт ограничение или дар. Эффект обязан проявиться позой, звуком, доступом или ресурсом.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Буфер прыжка» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">«Буфер прыжка» даёт ограничение или дар. Эффект обязан проявиться позой, звуком, доступом или ресурсом.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- design drills
-- prototypes</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Буфер прыжка» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Игрок жмёт заранее, система дожмёт. Буфер прыжка делает серии прыжков текучими без пиксельной синхронизации.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Queue jump input early.
+2) Fire on land within buffer.
+3) Limit buffer window.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Забуферил прыжок — вышел сразу в следующий».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В платформерах и экшенах с комбо-мобильностью.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Jump buffering — стандарт полировки платформеров. Нулевой буфер требует роботов; огромный буфер съедает контроль.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- jump input buffer
+- queued land jumps
+- buffered wall jumps</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Буфер прыжка» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

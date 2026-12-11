@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Песочные часы — Mechanics Library</title>
-<meta name="description" content="Локальный таймер на сцену, не на всю игру.">
+<meta name="description" content="Локальный таймер давит на одну сцену, а не на всю кампанию.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/pesochnye-chasy.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Песочные часы — Mechanics Library">
-<meta property="og:description" content="Локальный таймер на сцену, не на всю игру.">
+<meta property="og:description" content="Локальный таймер давит на одну сцену, а не на всю кампанию.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/pesochnye-chasy.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Песочные часы</p>
 <article>
   <h1>Песочные часы</h1>
-  <p class="one-liner">Локальный таймер на сцену, не на всю игру.</p>
+  <p class="one-liner">Локальный таймер давит на одну сцену, а не на всю кампанию.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Песочные часы" data-url="https://joo231.github.io/mechanics-library/library/m/pesochnye-chasy.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">tension</span><span class="chip">timing</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Давление точечное: эта комната, этот разговор, этот взлом.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Песочные часы» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Давление точечное: эта комната, этот разговор, этот взлом.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- timed locks
-- QTEs used sparingly</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Песочные часы» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Давление точечное: эта комната, этот разговор, этот взлом. Глобальные часы игры могут быть спокойными, пока песочные не перевернуты.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Запускайте таймер на вход в сцену или триггер.
+2) Покажите остаток явно.
+3) По истечении дайте локальный провал (шум, замок, уход NPC), не обязательно game over.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Успеть до конца шкалы — потом снова дышу».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В стелсе, взломах, QTЕ-переговорах и аренах с волнами.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В стелс-взломах и боевых комнатах с lock-timer напряжение выше, чем у вечного глобального дедлайна. Глобальные часы часто заставляют спидранить сюжет; локальные — мастерят момент.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- lockout room timers
+- hacking countdown
+- conversation time pressure</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Песочные часы» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

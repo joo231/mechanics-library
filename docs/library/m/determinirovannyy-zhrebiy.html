@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Детерминированный жребий — Mechanics Library</title>
-<meta name="description" content="Случайность воспроизводима при том же семени.">
+<meta name="description" content="Случайность повторяется при том же семени: реплей и отладка видят тот же «рандом».">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/determinirovannyy-zhrebiy.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Детерминированный жребий — Mechanics Library">
-<meta property="og:description" content="Случайность воспроизводима при том же семени.">
+<meta property="og:description" content="Случайность повторяется при том же семени: реплей и отладка видят тот же «рандом».">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/determinirovannyy-zhrebiy.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,14 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Системы и правила</a> / Детерминированный жребий</p>
 <article>
   <h1>Детерминированный жребий</h1>
-  <p class="one-liner">Случайность воспроизводима при том же семени.</p>
+  <p class="one-liner">Случайность повторяется при том же семени: реплей и отладка видят тот же «рандом».</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Детерминированный жребий" data-url="https://joo231.github.io/mechanics-library/library/m/determinirovannyy-zhrebiy.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">rng</span><span class="chip">tech</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Отладка и реплеи честнее: «рандом» можно повторить.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Детерминированный жребий» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Отладка и реплеи честнее: «рандом» можно повторить.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- roguelikes with seeds</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Детерминированный жребий» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Жребий завязан на seed и порядок запросов. Один и тот же сценарий можно прогнать снова и получить те же броски.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Фиксируйте seed на старте забега или матча.
+2) Все броски берите из одного генератора по порядку.
+3) В реплее и баг-репорте сохраняйте seed вместе с вводом.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Мне не повезло — и я могу доказать это повтором, а не спорить с воздухом».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В рогаликах, карточном RNG, сетевых симах и любом месте, где важны реплеи и честный разбор споров.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В Spelunky и многих fighting-реплеях детерминизм отделяет «мне не выпало» от рассинхрона. Без seed баг «один раз из ста» почти не ловится.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Spelunky seeds
+- fighting game replays
+- seeded roguelike runs</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Детерминированный жребий» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

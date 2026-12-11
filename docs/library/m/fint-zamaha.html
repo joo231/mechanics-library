@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Финт замаха — Mechanics Library</title>
-<meta name="description" content="Ложный замах сбивает парирование.">
+<meta name="description" content="Анимация удара начинается как настоящая, но может оборваться без хита.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/fint-zamaha.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Финт замаха — Mechanics Library">
-<meta property="og:description" content="Ложный замах сбивает парирование.">
+<meta property="og:description" content="Анимация удара начинается как настоящая, но может оборваться без хита.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/fint-zamaha.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,14 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Финт замаха</p>
 <article>
   <h1>Финт замаха</h1>
-  <p class="one-liner">Ложный замах сбивает парирование.</p>
+  <p class="one-liner">Анимация удара начинается как настоящая, но может оборваться без хита.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Финт замаха" data-url="https://joo231.github.io/mechanics-library/library/m/fint-zamaha.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">bluff</span><span class="chip">combat</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Чтение блефа в анимации.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Финт замаха» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Чтение блефа в анимации.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- fighters</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Финт замаха» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Чтение wind-up недостаточно: часть замахов — блеф. Игрок учится ждать commit-кадр.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Общий startup у финта и удара.
+2) Ветка cancel без hitbox.
+3) Наказание за ранний dodge/parry.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Дёрнулся на замах — а удара не было».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В souls-like, файтингах и boss design.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В Sekiro/FromSoft финт замаха отделяет новичков от чтения commit. Телеграф без финтов честнее для онбординга.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- boss attack feints
+- whiff-bait windups
+- cancelable swings</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Финт замаха» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

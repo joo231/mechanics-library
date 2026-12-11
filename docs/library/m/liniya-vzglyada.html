@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Линия взгляда — Mechanics Library</title>
-<meta name="description" content="Видит только в конусе или луче.">
+<meta name="description" content="Враг видит только в конусе или луче, а не в круге «агаро» вокруг себя.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/liniya-vzglyada.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Линия взгляда — Mechanics Library">
-<meta property="og:description" content="Видит только в конусе или луче.">
+<meta property="og:description" content="Враг видит только в конусе или луче, а не в круге «агаро» вокруг себя.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/liniya-vzglyada.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/systems.html">Системы и правила</a> / Линия взгляда</p>
 <article>
   <h1>Линия взгляда</h1>
-  <p class="one-liner">Видит только в конусе или луче.</p>
+  <p class="one-liner">Враг видит только в конусе или луче, а не в круге «агаро» вокруг себя.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Линия взгляда" data-url="https://joo231.github.io/mechanics-library/library/m/liniya-vzglyada.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">ai</span><span class="chip">stealth</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Геометрия зрения важнее радиуса «агаро».</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Линия взгляда» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Геометрия зрения важнее радиуса «агаро».
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- stealth
-- tactics</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Линия взгляда» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Геометрия зрения важнее радиуса. Спина, угол и укрытие реально работают: обход читается глазами по конусу.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Задайте FOV и дальность взгляда.
+2) Прерывайте луч стенами и дымом.
+3) Покажите конус в обучении или через поведение головы/фонаря.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Зашёл со спины — он меня буквально не видит».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В стелсе, тактике и хорроре, где позиционность — навык.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">В Commandos и Mark of the Ninja конусы зрения делают уровень головоломкой. Круг detection без направления превращает стелс в «не заходи в ауру».</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- Mark of the Ninja
+- Commandos vision cones
+- stealth FOV systems</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Линия взгляда» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

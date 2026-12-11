@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Локальный контракт — Mechanics Library</title>
-<meta name="description" content="Игрок читает «локальный контракт» как смену доступных глаголов в сцене.">
+<meta name="description" content="Условия сделки действуют только внутри локации или инстанса.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/lokalnyy-kontrakt.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Локальный контракт — Mechanics Library">
-<meta property="og:description" content="Игрок читает «локальный контракт» как смену доступных глаголов в сцене.">
+<meta property="og:description" content="Условия сделки действуют только внутри локации или инстанса.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/lokalnyy-kontrakt.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,14 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Локальный контракт</p>
 <article>
   <h1>Локальный контракт</h1>
-  <p class="one-liner">Игрок читает «локальный контракт» как смену доступных глаголов в сцене.</p>
+  <p class="one-liner">Условия сделки действуют только внутри локации или инстанса.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Локальный контракт" data-url="https://joo231.github.io/mechanics-library/library/m/lokalnyy-kontrakt.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">mechanic</span><span class="chip">speaking</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">«Локальный контракт» даёт ограничение или дар. Эффект обязан проявиться позой, звуком, доступом или ресурсом.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Локальный контракт» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">«Локальный контракт» даёт ограничение или дар. Эффект обязан проявиться позой, звуком, доступом или ресурсом.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- design drills</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Локальный контракт» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Вышли из зоны — контракт спит. Вернулись — снова в силе. Удобно для данж-правил без порчи всего сейва.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Scope контракта = instance/room.
+2) On exit — suspend.
+3) On re-entry — resume или reset по дизайну.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«В шахте контракт злой — на поверхности я свободен».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В данжах, ивент-зонах и roguelike rooms.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Локальный контракт держит хардкор в комнате. Глобальный covenant давит на всю кампанию.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- instance mutator pacts
+- room challenge contracts
+- zone-only deals</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Локальный контракт» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

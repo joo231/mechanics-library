@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Скрытая полоса — Mechanics Library</title>
-<meta name="description" content="Игрок читает «скрытая полоса» как смену доступных глаголов в сцене.">
+<meta name="description" content="Полоса прогресса/угрозы без UI: игрок чувствует приближение по звуку, свету, дрожи экрана.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/skrytaya-polosa.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Скрытая полоса — Mechanics Library">
-<meta property="og:description" content="Игрок читает «скрытая полоса» как смену доступных глаголов в сцене.">
+<meta property="og:description" content="Полоса прогресса/угрозы без UI: игрок чувствует приближение по звуку, свету, дрожи экрана.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/skrytaya-polosa.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/level-design.html">Дизайн пространства</a> / Скрытая полоса</p>
 <article>
   <h1>Скрытая полоса</h1>
-  <p class="one-liner">Игрок читает «скрытая полоса» как смену доступных глаголов в сцене.</p>
+  <p class="one-liner">Полоса прогресса/угрозы без UI: игрок чувствует приближение по звуку, свету, дрожи экрана.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Скрытая полоса" data-url="https://joo231.github.io/mechanics-library/library/m/skrytaya-polosa.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">mechanic</span><span class="chip">speaking</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Рычаг пространства: безопасный показ → цена ошибки → связка с соседом. Не мешайте три новых глагола в одной комнате.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Скрытая полоса» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Рычаг пространства: безопасный показ → цена ошибки → связка с соседом. Не мешайте три новых глагола в одной комнате.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- design drills
-- prototypes</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Скрытая полоса» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Метр существует в системах, но не нарисован полоской. Скрытая полоса заставляет читать косвенные сигналы вместо смотрения на HUD.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Внутренний meter 0–100.
+2) Куски порогов дают audio/VFX.
+3) Полный meter = событие (алерт, взрыв, трансформ).</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Полоса скрыта — ориентируюсь по гулу».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В хоррорах и иммерсивных режимах без HUD.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Скрытый sanity meter в хоррорах сильнее атмосферой, чем явная полоска. В соревновательном PvP скрытая полоса ульты врага часто unfair — там лучше иконка.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- hidden sanity meters
+- audio-only heat bars
+- no-HUD threat builds</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Скрытая полоса» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

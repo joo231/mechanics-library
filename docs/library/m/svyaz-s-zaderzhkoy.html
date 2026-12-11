@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Связь с задержкой — Mechanics Library</title>
-<meta name="description" content="«Связь с задержкой» меняет решение до результата, а не после таблицы.">
+<meta name="description" content="Приказы/сообщения доходят с лагом: отправил сейчас — исполнят через N секунд.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://joo231.github.io/mechanics-library/library/m/svyaz-s-zaderzhkoy.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Связь с задержкой — Mechanics Library">
-<meta property="og:description" content="«Связь с задержкой» меняет решение до результата, а не после таблицы.">
+<meta property="og:description" content="Приказы/сообщения доходят с лагом: отправил сейчас — исполнят через N секунд.">
 <meta property="og:url" content="https://joo231.github.io/mechanics-library/library/m/svyaz-s-zaderzhkoy.html">
 <link rel="stylesheet" href="https://joo231.github.io/mechanics-library/library/site.css">
 <script defer src="https://joo231.github.io/mechanics-library/library/interact.js"></script>
@@ -24,15 +24,14 @@
 <p class="crumbs"><a href="https://joo231.github.io/mechanics-library/library/">Библиотека</a> / <a href="https://joo231.github.io/mechanics-library/library/c/gameplay-loop.html">Игровой цикл</a> / Связь с задержкой</p>
 <article>
   <h1>Связь с задержкой</h1>
-  <p class="one-liner">«Связь с задержкой» меняет решение до результата, а не после таблицы.</p>
+  <p class="one-liner">Приказы/сообщения доходят с лагом: отправил сейчас — исполнят через N секунд.</p>
   <p><button type="button" class="btn tiny" data-compare data-title="Связь с задержкой" data-url="https://joo231.github.io/mechanics-library/library/m/svyaz-s-zaderzhkoy.html">Сравнить с другой</button></p>
   <div class="chips"><span class="chip">mechanic</span><span class="chip">speaking</span></div>
-  <section class="panel"><h2>Определение</h2><div class="prose">Инструмент короткой петли. Минутный тест без подсказок: что понял человек? Каждый «а?» = дыра сигнала.</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Покажите приём в безопасной сцене.
-2) Дайте цену ошибки.
-3) Проверьте, что сигнал читается без абзаца текста.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Теперь ясно, чего от меня хотят».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">Когда нужен приём «Связь с задержкой» как ответ на реальную проблему игрока.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Инструмент короткой петли. Минутный тест без подсказок: что понял человек? Каждый «а?» = дыра сигнала.
-
-Проверьте сцену на одном игроке: пересказывает ли он правило своими словами.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- design drills
-- prototypes</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Связь с задержкой» в каждую сцену
+  <section class="panel"><h2>Определение</h2><div class="prose">Игрок планирует с упреждением. Связь с задержкой имитирует реализм командования и ломает микроменеджмент «здесь и сейчас».</div></section><section class="panel"><h2>Как работает</h2><div class="prose">1) Command queue delay.
+2) Show in-transit orders.
+3) Interrupt/cancel rules.</div></section><section class="panel"><h2>Ощущение игрока</h2><div class="prose">«Связь с задержкой — приказ уже устарел, пока шёл».</div></section><section class="panel"><h2>Когда брать</h2><div class="prose">В strategy, space sims и narrative ops.</div></section><section class="panel"><h2>Разбор</h2><div class="prose">Light-lag orders в космических стратегиях — связь с задержкой. В аркадном RTS задержка бесит; в симе — вкус.</div></section><section class="panel"><h2>Примеры</h2><div class="prose">- light-delay commands
+- courier orders
+- lagged radio calls</div></section><section class="panel"><h2>Клише</h2><div class="prose">- Тащить «Связь с задержкой» в каждую сцену
 - Объяснять простынёй
 - Смешать с тремя новыми правилами сразу</div></section><section class="panel"><h2>Анти-паттерны</h2><div class="prose">- Копия чужого хита без адаптации
 - Скрытая цена выбора

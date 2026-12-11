@@ -1,13 +1,39 @@
 # Mechanics Library
 
-Открытая библиотека игровых, дизайнерских и сюжетных механик на Django + DRF.
+**Open catalog of ~2000 gameplay, systems, narrative and UX mechanics** — each card written as a design note (definition, how it works, player feeling, when to use, deep dive, examples).
 
-Каждая карточка — определение, примеры, deep dive, упражнения, кейс и клише.
+| | |
+|---|---|
+| **Live demo** | [joo231.github.io/mechanics-library/library/](https://joo231.github.io/mechanics-library/library/) |
+| **GitHub** | [github.com/joo231/mechanics-library](https://github.com/joo231/mechanics-library) |
+| **Stack** | Python, Django, DRF, static export, GitHub Pages |
 
-UI: RU / EN / ES / DE / 中文 (язык по cookie / Accept-Language, переключатель в шапке).  
-Аккаунт: избранное, лайки, оценки, комментарии.
+---
 
-## Быстрый старт
+## For recruiters / portfolio
+
+This project shows:
+
+1. **Game design literacy** — concrete mechanic cards (not buzzwords): agro, extraction, mutators, day/night systems, etc.
+2. **Content systems at scale** — ~2000 unique slugs, categories, search index, cross-links.
+3. **Full-stack delivery** — Django + REST API for interactive use; static HTML export for public browsing on GitHub Pages.
+4. **Product packaging** — network of satellite sites (digest, journal, glossary, cases, workshop) from one repo.
+
+**Start here:** open the [library hub](https://joo231.github.io/mechanics-library/library/) → pick a shelf → open any card.
+
+---
+
+## What’s inside
+
+- **2000 mechanic cards** with structured fields (one-liner, definition, steps, feel, use-cases, deep dive, examples)
+- **7 shelves:** gameplay loop, systems, narrative, level design, economy, social/meta, UX feedback
+- **i18n-ready Django UI** (RU / EN / ES / DE / 中文)
+- **REST API** for categories, mechanics, tags, random card
+- **Static site** under `docs/` (GitHub Pages source)
+
+---
+
+## Quick start (local Django)
 
 ```bash
 python -m venv .venv
@@ -20,72 +46,52 @@ python manage.py compile_locales
 python manage.py runserver
 ```
 
-Откройте:
-
-- сайт: http://127.0.0.1:8000/
+- Site: http://127.0.0.1:8000/
 - API: http://127.0.0.1:8000/api/mechanics/
-- sitemap: http://127.0.0.1:8000/sitemap.xml
-- robots: http://127.0.0.1:8000/robots.txt
 
-## SEO
-
-- `/sitemap.xml` — категории и карточки
-- `/robots.txt`
-- `/humans.txt`
-- `/.well-known/security.txt`
-- Open Graph / Twitter meta на страницах
-
-## API
-
-| Метод | Путь | Описание |
-|------|------|----------|
-| GET | `/api/categories/` | Полки библиотеки |
-| GET | `/api/mechanics/` | Список механик (`?search=`, `?category__slug=`, `?tags__slug=`) |
-| GET | `/api/mechanics/{slug}/` | Карточка целиком |
-| GET | `/api/mechanics/random/` | Случайная механика |
-| GET | `/api/tags/` | Теги |
-
-Язык API следует `Accept-Language` / cookie сессии.
-
-## Сеть сайтов
-
-Один хост (локально / Render web):
-
-- `/` — библиотека
-- `/network/digest/` — новости
-- `/network/journal/` — статьи
-- `/network/fieldnotes/` — студийные упражнения
-
-Сателлиты также собраны как статика в `network/dist/` для отдельных Render Static Site.
-
-## Хостинг
-
-Репозиторий: https://github.com/joo231/mechanics-library  
-
-**Уже в сети (GitHub Pages):**
-
-- сеть: https://joo231.github.io/mechanics-library/
-- **библиотека (хаб):** https://joo231.github.io/mechanics-library/library/
-- дайджест: https://joo231.github.io/mechanics-library/digest/
-- журнал: https://joo231.github.io/mechanics-library/journal/
-- полевые заметки: https://joo231.github.io/mechanics-library/fieldnotes/
-- словарь: https://joo231.github.io/mechanics-library/glossary/
-- кейсы: https://joo231.github.io/mechanics-library/cases/
-- мастерская: https://joo231.github.io/mechanics-library/workshop/
-
-Динамический Django (лайки/аккаунты/API) локально или через Blueprint `render.yaml` → [New Blueprint на Render](https://dashboard.render.com/blueprints/new).
-
-Переменные:
-
-- `DJANGO_SECRET_KEY`
-- `DJANGO_DEBUG=0`
-- `DJANGO_ALLOWED_HOSTS=your-host`
+Export static library:
 
 ```bash
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py seed_mechanics
-python manage.py compile_locales
-python manage.py collectstatic --noinput
-gunicorn config.wsgi:application
+python tools/export_static_library.py
 ```
+
+---
+
+## API (summary)
+
+| Method | Path | Description |
+|--------|------|-------------|
+| GET | `/api/categories/` | Shelves |
+| GET | `/api/mechanics/` | List (`?search=`, `?category__slug=`) |
+| GET | `/api/mechanics/{slug}/` | Full card |
+| GET | `/api/mechanics/random/` | Random mechanic |
+| GET | `/api/tags/` | Tags |
+
+Language follows `Accept-Language` / session cookie.
+
+---
+
+## Public sites (GitHub Pages)
+
+| Surface | URL |
+|---------|-----|
+| Network home | https://joo231.github.io/mechanics-library/ |
+| **Mechanics library** | https://joo231.github.io/mechanics-library/library/ |
+| Digest | https://joo231.github.io/mechanics-library/digest/ |
+| Journal | https://joo231.github.io/mechanics-library/journal/ |
+| Field notes | https://joo231.github.io/mechanics-library/fieldnotes/ |
+| Glossary | https://joo231.github.io/mechanics-library/glossary/ |
+| Cases | https://joo231.github.io/mechanics-library/cases/ |
+| Workshop | https://joo231.github.io/mechanics-library/workshop/ |
+
+Optional dynamic deploy: Render Blueprint in `render.yaml`.
+
+---
+
+## Resume one-liner (RU)
+
+> Открытая библиотека ~2000 игровых механик: дизайн-карточки, Django/DRF API и статический каталог на GitHub Pages.
+
+## Resume one-liner (EN)
+
+> Open library of ~2000 game mechanics: designer-written cards, Django/DRF API, and a static catalog on GitHub Pages.
